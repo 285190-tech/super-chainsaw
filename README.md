@@ -2,6 +2,10 @@
 
 A private, browser-based image compressor and background remover. Images are processed on your device and never uploaded; background removal downloads its open model on first use.
 
+![Super Chainsaw desktop studio preview showing the file queue, live before-and-after comparison, and cut controls](docs/media/studio-preview.svg)
+
+**100% browser-based: your images never leave your device.** Only the background-removal model is fetched, once, when you choose that tool.
+
 ## Supported images
 
 - Static JPEG / JPG
