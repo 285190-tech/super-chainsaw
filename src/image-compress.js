@@ -10,6 +10,7 @@ const OUTPUT_FORMATS = new Map([
   ['jpeg', { mimeType: 'image/jpeg', extension: '.jpg' }],
   ['png', { mimeType: 'image/png', extension: '.png' }],
   ['webp', { mimeType: 'image/webp', extension: '.webp' }],
+  ['avif', { mimeType: 'image/avif', extension: '.avif' }],
 ]);
 
 export function imageFormat(fileName) {
@@ -20,9 +21,10 @@ export function imageFormat(fileName) {
 export function isAnimatedPng(buffer) {
   const bytes = new Uint8Array(buffer);
   if (bytes.length < 8) return false;
+  const view = new DataView(buffer);
   let offset = 8;
   while (offset + 8 <= bytes.length) {
-    const length = new DataView(buffer).getUint32(offset, false);
+    const length = view.getUint32(offset, false);
     const type = String.fromCharCode(bytes[offset + 4], bytes[offset + 5], bytes[offset + 6], bytes[offset + 7]);
     if (type === 'acTL') return true;
     if (type === 'IDAT' || offset + 12 + length > bytes.length) return false;
@@ -34,10 +36,11 @@ export function isAnimatedPng(buffer) {
 export function isAnimatedWebp(buffer) {
   const bytes = new Uint8Array(buffer);
   if (bytes.length < 12) return false;
+  const view = new DataView(buffer);
   let offset = 12;
   while (offset + 8 <= bytes.length) {
     const type = String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
-    const length = new DataView(buffer).getUint32(offset + 4, true);
+    const length = view.getUint32(offset + 4, true);
     if (type === 'VP8X' && length > 0 && offset + 8 < bytes.length) return Boolean(bytes[offset + 8] & 0x02);
     if (type === 'ANIM' || type === 'ANMF') return true;
     if (offset + 8 + length > bytes.length) return false;
@@ -118,7 +121,7 @@ export async function compressImage(file, {
   const targetMimeType = outputFormat === 'original'
     ? sourceMimeType
     : OUTPUT_FORMATS.get(outputFormat)?.mimeType;
-  if (!targetMimeType) throw new Error('Choose JPEG, PNG, WebP, or keep the original format.');
+  if (!targetMimeType) throw new Error('Choose JPEG, PNG, WebP, AVIF, or keep the original format.');
   if (maxDimension !== null && (!Number.isInteger(maxDimension) || maxDimension < 1)) {
     throw new RangeError('The maximum image dimension must be a positive whole number.');
   }
@@ -147,11 +150,11 @@ export async function compressImage(file, {
     });
     if (!context) throw new Error('This browser cannot prepare images for compression.');
 
-    const lossyFormat = targetMimeType === 'image/jpeg' || targetMimeType === 'image/webp';
+    const lossyFormat = targetMimeType === 'image/jpeg' || targetMimeType === 'image/webp' || targetMimeType === 'image/avif';
     let candidate;
     let targetResult = null;
     let resizeRounds = 0;
-    const maxResizeRounds = maxOutputBytes === null ? 0 : 12;
+    const maxResizeRounds = maxOutputBytes === null ? 0 : 10;
     while (true) {
       canvas.width = targetWidth;
       canvas.height = targetHeight;
@@ -171,8 +174,10 @@ export async function compressImage(file, {
         || (targetWidth === 1 && targetHeight === 1)
         || (targetMimeType === sourceMimeType && initialWidth === bitmap.width
           && initialHeight === bitmap.height && file.size <= maxOutputBytes)) break;
-      const nextWidth = Math.max(1, Math.round(targetWidth * 0.75));
-      const nextHeight = Math.max(1, Math.round(targetHeight * 0.75));
+      const estimatedScale = Math.sqrt(maxOutputBytes / candidate.size) * 0.97;
+      const scaleDown = Math.max(0.2, Math.min(0.97, estimatedScale));
+      const nextWidth = Math.max(1, Math.floor(targetWidth * scaleDown));
+      const nextHeight = Math.max(1, Math.floor(targetHeight * scaleDown));
       if (nextWidth === targetWidth && nextHeight === targetHeight) break;
       targetWidth = nextWidth;
       targetHeight = nextHeight;
@@ -198,6 +203,7 @@ export async function compressImage(file, {
       originalBytes: file.size,
       outputBytes: output.size,
       optimized: output !== file,
+      quality: targetResult?.quality ?? quality,
     };
   } finally {
     bitmap?.close();

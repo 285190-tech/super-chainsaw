@@ -227,15 +227,18 @@ test('automatically scales down when lossy quality alone cannot meet the size ca
     else globalThis.document = oldDocument;
   });
 
+  let encodeAttempts = 0;
   const result = await compressImage(new File([new Uint8Array(32)], 'large.jpg'), {
     quality: 0.82,
     outputFormat: 'webp',
     maxOutputBytes: 25,
     encoder: async (imageData, _mimeType, quality) => {
+      encodeAttempts += 1;
       return new Uint8Array(Math.ceil(imageData.width * imageData.height * quality / 100)).buffer;
     },
   });
   assert.equal(result.targetMet, true);
+  assert.ok(encodeAttempts <= 16, `expected adaptive resizing to avoid excessive encodes, got ${encodeAttempts}`);
   assert.equal(result.autoResizedForTarget, true);
   assert.ok(result.outputBytes <= 25);
   assert.ok(result.width < result.sourceWidth);

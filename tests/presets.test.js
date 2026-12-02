@@ -3,10 +3,10 @@ import test from 'node:test';
 import { IMAGE_PRESETS } from '../src/presets.js';
 
 test('quick presets expose valid output, quality, and downscale settings', () => {
-  assert.deepEqual(Object.keys(IMAGE_PRESETS), ['balanced', 'web', 'email', 'discord', 'thumbnail']);
+  assert.deepEqual(Object.keys(IMAGE_PRESETS), ['balanced', 'web', 'email', 'discord', 'thumbnail', 'social', 'photo', 'messenger']);
   for (const preset of Object.values(IMAGE_PRESETS)) {
     assert.ok(preset.quality >= 35 && preset.quality <= 95);
-    assert.ok(['original', 'webp', 'jpeg'].includes(preset.outputFormat));
+    assert.ok(['original', 'webp', 'jpeg', 'avif'].includes(preset.outputFormat));
     assert.ok(preset.maxDimension === 'original' || Number(preset.maxDimension) > 0);
   }
   assert.equal(IMAGE_PRESETS.balanced.outputFormat, 'original');

@@ -1,0 +1,30 @@
+.result-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 14px 0 9px; }
+.result-filters, .result-recovery { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.result-filter, .result-retry, .result-dismiss { min-height: 30px; padding: 0 9px; border: 1px solid #dfe7dc; border-radius: 7px; background: #fff; color: #5e6d60; font: 8px var(--mono); cursor: pointer; }
+.result-filter { display: inline-flex; align-items: center; gap: 6px; }
+.result-filter span { color: #869287; }
+.result-filter:hover:not(:disabled), .result-retry:hover:not(:disabled), .result-dismiss:hover:not(:disabled) { border-color: #b8cbb0; background: #f7faf4; }
+.result-filter.is-active { border-color: #8baa7c; background: #eff6eb; color: #45643e; }
+.result-filter.is-active span { color: #66885b; }
+.result-retry { border-color: #cbdcc4; background: #f2f8ee; color: #4d7045; }
+.result-dismiss { color: #865f50; }
+.result-retry:disabled, .result-dismiss:disabled { opacity: .5; cursor: not-allowed; }
+#result-search { width: min(180px, 38vw); height: 30px; padding: 0 9px; border: 1px solid #dfe7dc; border-radius: 7px; background: #fff; color: #405143; font: 9px var(--mono); }
+#result-search:focus-visible { outline: 2px solid #78a764; outline-offset: 1px; }
+.zip-progress-wrap { display: flex; align-items: center; gap: 9px; margin: -3px 0 12px; color: #667568; font: 8px var(--mono); }
+.zip-progress-wrap progress { width: min(230px, 48vw); height: 5px; accent-color: #71975d; }
+.zip-progress-wrap[hidden] { display: none; }
+#progress-eta { color: #57734e; white-space: nowrap; }
+.result-item[hidden] { display: none; }
+@media (max-width: 760px) {
+  .result-controls { align-items: flex-start; flex-direction: column; }
+  .result-recovery { width: 100%; }
+  #result-search { flex: 1; width: auto; }
+}
+@media (max-width: 590px) {
+  .result-filters { width: 100%; }
+  .result-filter { flex: 1; justify-content: center; padding: 0 5px; font-size: 7px; }
+  .result-recovery { gap: 5px; }
+  .result-retry, .result-dismiss { padding: 0 7px; font-size: 7px; }
+  .progress-bottom { align-items: flex-start; flex-direction: column; gap: 5px; }
+}

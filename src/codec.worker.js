@@ -5,8 +5,8 @@ self.addEventListener('message', async ({ data }) => {
   try {
     const imageData = new ImageData(new Uint8ClampedArray(pixels), width, height);
     const buffer = await encodeRasterDirect(imageData, mimeType, quality);
-    self.postMessage({ id, buffer }, [buffer]);
+    self.postMessage({ id, buffer, pixels }, [buffer, pixels]);
   } catch (error) {
-    self.postMessage({ id, error: error.message || 'The image encoder failed.' });
+    self.postMessage({ id, error: error.message || 'The image encoder failed.', pixels }, [pixels]);
   }
 });
