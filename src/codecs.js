@@ -2,6 +2,7 @@ let codecWorker;
 let workerDisabled = false;
 let requestId = 0;
 const pendingRequests = new Map();
+const recycledPixelBuffers = new WeakMap();
 
 function failPendingRequests(error) {
   for (const { reject } of pendingRequests.values()) reject(error);
@@ -17,8 +18,7 @@ function getCodecWorker() {
       const pending = pendingRequests.get(data.id);
       if (!pending) return;
       pendingRequests.delete(data.id);
-      if (data.error) pending.reject(new Error(data.error));
-      else pending.resolve(data.buffer);
+      pending.resolve(data);
     };
     codecWorker.onerror = (event) => {
       event.preventDefault();
@@ -59,6 +59,16 @@ export async function encodeRasterDirect(imageData, mimeType, quality) {
       alpha_quality: 100,
     });
   }
+  if (mimeType === 'image/avif') {
+    const { default: encode } = await import('@jsquash/avif/encode.js');
+    return encode(imageData, {
+      quality: qualityPercent,
+      qualityAlpha: 100,
+      speed: 6,
+      subsample: 1,
+      enableSharpYUV: true,
+    });
+  }
   if (mimeType === 'image/png') {
     const { default: optimise } = await import('@jsquash/oxipng/optimise.js');
     return optimise(imageData, {
@@ -75,9 +85,10 @@ export async function encodeRaster(imageData, mimeType, quality) {
   if (!worker) return encodeRasterDirect(imageData, mimeType, quality);
 
   const id = ++requestId;
-  const pixels = imageData.data.slice().buffer;
+  const pixels = recycledPixelBuffers.get(imageData) || imageData.data.slice().buffer;
+  recycledPixelBuffers.delete(imageData);
   try {
-    return await new Promise((resolve, reject) => {
+    const response = await new Promise((resolve, reject) => {
       pendingRequests.set(id, { resolve, reject });
       try {
         worker.postMessage({
@@ -93,6 +104,9 @@ export async function encodeRaster(imageData, mimeType, quality) {
         reject(error);
       }
     });
+    if (response.pixels instanceof ArrayBuffer) recycledPixelBuffers.set(imageData, response.pixels);
+    if (response.error) throw new Error(response.error);
+    return response.buffer;
   } catch {
     return encodeRasterDirect(imageData, mimeType, quality);
   }

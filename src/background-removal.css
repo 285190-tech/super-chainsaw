@@ -1,0 +1,26 @@
+.button-remove-bg { min-width: 176px; border-color: #d9e4d4; background: #f0f6ec; color: #476443; }
+.button-remove-bg:hover:not(:disabled) { border-color: #a8c59b; background: #e6f0df; }
+.button-remove-bg > span:last-child { color: #e97453; font-size: 17px; }
+.button-remove-bg:disabled { background: #eef1ec; color: #929a91; }
+.background-removal-note { margin: 8px 0 0 auto; max-width: 490px; color: #788579; font-size: 9px; line-height: 1.55; text-align: right; }
+.mask-control { margin-top: 13px; padding: 12px 15px 10px; border: 1px solid #e4ebe1; border-radius: 10px; background: #fff; }
+.mask-control .panel-kicker { display: flex; justify-content: space-between; margin-bottom: 8px; color: #647a60; }
+.mask-control .panel-kicker span { color: #df7655; }
+#mask-threshold { display: block; width: 100%; height: 17px; margin: 0; accent-color: #75985f; cursor: pointer; }
+.mask-control .range-labels { margin-top: 3px; }
+.mask-control > p { margin: 7px 0 0; color: #788579; font-size: 9px; line-height: 1.5; }
+#mask-threshold:focus-visible { outline: 2px solid #e97453; outline-offset: 3px; border-radius: 5px; }
+.result-use { border-color: #cbdcc4; background: #f3f8ef; color: #4f7545; }
+.result-use:hover:not(:disabled) { border-color: #aac69e; background: #e9f2e3; }
+.result-use span { color: #e97453; }
+@media (max-width: 760px) {
+  .action-row { align-items: flex-start; flex-direction: column; }
+  .action-buttons { width: 100%; flex-wrap: wrap; }
+  .action-buttons > .button { flex: 1 1 190px; }
+}
+@media (max-width: 590px) {
+  .action-row { align-items: flex-start; flex-direction: column; }
+  .action-buttons { width: 100%; flex-wrap: wrap; }
+  .action-buttons > .button { flex: 1 1 190px; }
+  .background-removal-note { margin-left: 0; font-size: 8px; text-align: left; }
+}

@@ -39,4 +39,28 @@ export const IMAGE_PRESETS = Object.freeze({
     jpegBackground: '#ffffff',
     description: 'Compact previews · WebP at 75% quality, max 800 px long edge.',
   }),
+  social: Object.freeze({
+    quality: 82,
+    maxDimension: '1080',
+    outputFormat: 'webp',
+    maxOutputKB: '',
+    jpegBackground: '#ffffff',
+    description: 'Social posts · WebP at 82%, max 1080 px long edge.',
+  }),
+  photo: Object.freeze({
+    quality: 72,
+    maxDimension: '2560',
+    outputFormat: 'avif',
+    maxOutputKB: '',
+    jpegBackground: '#ffffff',
+    description: 'Compact photos · AVIF at 72%, max 2560 px; check app compatibility.',
+  }),
+  messenger: Object.freeze({
+    quality: 76,
+    maxDimension: '1920',
+    outputFormat: 'jpeg',
+    maxOutputKB: '4096',
+    jpegBackground: '#ffffff',
+    description: 'Messaging · JPEG under 4 MiB when possible, max 1920 px.',
+  }),
 });

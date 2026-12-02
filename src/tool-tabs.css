@@ -1,0 +1,26 @@
+.tool-tabs { display: flex; gap: 5px; margin: 23px 0 16px; padding: 0 0 0 3px; border-bottom: 1px solid #e1e8df; }
+.tool-tab { position: relative; min-height: 42px; padding: 0 18px; border: 1px solid transparent; border-bottom: 2px solid transparent; border-radius: 9px 9px 0 0; background: transparent; color: #778477; font: 10px var(--mono); cursor: pointer; transition: color .16s ease, background .16s ease, border-color .16s ease; }
+.tool-tab:hover:not(:disabled) { background: #f4f8f1; color: #425744; }
+.tool-tab.is-active { border-color: #dfe8db; border-bottom-color: #71985e; background: #f3f8ef; color: #38503b; font-weight: 600; }
+.tool-tab:focus-visible { z-index: 1; outline: 2px solid #e97453; outline-offset: 2px; }
+.tool-tab:disabled { cursor: wait; opacity: .72; }
+.tool-panel { min-width: 0; }
+.background-tool-panel { padding-top: 7px; }
+.background-intro { padding: 12px 15px; border: 1px solid #e4ebe1; border-radius: 10px; background: #f8faf6; }
+.background-intro .panel-kicker { margin: 0 0 6px; color: #71896b; }
+.background-intro h3 { margin: 0 0 5px; color: #354638; font-size: 16px; font-weight: 600; }
+.background-intro > p:last-child { margin: 0; color: #768377; font-size: 10px; line-height: 1.6; }
+.background-action-row { padding-top: 14px; }
+.background-action-row .button-primary { background: #71975d; box-shadow: 0 5px 13px rgba(95,133,77,.16); }
+.background-action-row .button-primary:hover:not(:disabled) { background: #5d834c; }
+.background-action-row .button-primary:disabled { background: #dfe6dc; }
+.background-removal-note { margin-top: 8px; }
+@media (max-width: 590px) {
+  .tool-tabs { margin: 19px 0 13px; }
+  .tool-tab { min-height: 40px; flex: 1; padding: 0 8px; font-size: 9px; }
+  .background-intro { padding: 11px 12px; }
+  .background-intro h3 { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-tab { transition-duration: .01ms; }
+}
