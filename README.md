@@ -26,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-The built site is written to `dist/` and can be deployed to any static web host (including GitHub Pages, Netlify, or Vercel). No application server or API is required. Vite uses relative asset URLs, so the build also works from a subpath.
+The built site is written to `dist/` and can be deployed to any static web host (including GitHub Pages, Netlify, or Vercel). No application server or API is required. Vite uses relative asset URLs, so the build also works from a subpath. The production app is installable and caches its shell plus codecs as they are used; after one successful visit, compression can work offline. Background removal also works offline once its model has been downloaded and cached.
 
 ### Deploy to Cloudflare Pages
 

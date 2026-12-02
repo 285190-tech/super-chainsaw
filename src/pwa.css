@@ -1,0 +1,18 @@
+.network-status::before { content: ""; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #709965; }
+.network-status { display: inline-flex; align-items: center; gap: 5px; padding-left: 8px; border-left: 1px solid #d4e0d0; color: #668464; font-size: 8px; white-space: nowrap; }
+.network-status.is-offline { color: #ae6a37; }
+.network-status.is-offline::before { background: #d3904b; }
+.install-app-button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #d9e4d5; border-radius: 8px; background: #f8fbf6; color: #435d45; font: 9px var(--mono); cursor: pointer; transition: background .16s, border-color .16s, transform .16s; }
+.install-app-button[hidden] { display: none; }
+.install-app-button:hover { border-color: #a9c39d; background: #eef5e9; transform: translateY(-1px); }
+.install-app-button:focus-visible { outline: 2px solid #78a764; outline-offset: 2px; }
+.install-app-button span { color: #d77b51; font-size: 13px; }
+@media (max-width: 700px) {
+  .install-app-button { padding: 8px 9px; font-size: 8px; }
+  .network-status { font-size: 7px; }
+}
+@media (max-width: 520px) {
+  .network-status { display: none; }
+  .install-app-button { padding: 7px; font-size: 0; }
+  .install-app-button span { font-size: 14px; }
+}

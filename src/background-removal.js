@@ -197,17 +197,22 @@ export async function removeBackground(file, { threshold = 0.08, onProgress } = 
   const mimeType = imageFormat(file.name);
   if (!mimeType) throw new Error('Choose a JPEG, PNG, or WebP image.');
   if (!Number.isFinite(threshold) || threshold < 0 || threshold > 0.35) throw new RangeError('Edge cleanup must be between 0% and 35%.');
+  onProgress?.('Checking image data…');
   await rejectAnimated(file, mimeType);
   const { ort, session } = await getSession(onProgress);
   let bitmap;
   try {
+    await onProgress?.('Decoding image…');
     bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
     if (!bitmap.width || !bitmap.height) throw new Error('This image has no readable pixel data.');
+    await onProgress?.('Preparing a 320 px subject mask…');
     const { tensor, contentRect } = makeInputTensor(ort, bitmap);
     const feeds = { [session.inputNames[0]]: tensor };
+    await onProgress?.('Running the local subject model…');
     const output = await session.run(feeds);
     const mask = output[session.outputNames[0]]?.data;
     if (!(mask instanceof Float32Array)) throw new Error('The background-removal model returned an unexpected mask.');
+    await onProgress?.('Applying the mask to full-resolution pixels…');
     const blob = await encodeTransparentPng(bitmap, mask, threshold, contentRect);
     return {
       blob,
