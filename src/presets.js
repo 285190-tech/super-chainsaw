@@ -1,0 +1,42 @@
+export const IMAGE_PRESETS = Object.freeze({
+  balanced: Object.freeze({
+    quality: 82,
+    maxDimension: 'original',
+    outputFormat: 'original',
+    maxOutputKB: '',
+    jpegBackground: '#ffffff',
+    description: 'Balanced defaults · keep format, preserve dimensions.',
+  }),
+  web: Object.freeze({
+    quality: 82,
+    maxDimension: '1920',
+    outputFormat: 'webp',
+    maxOutputKB: '',
+    jpegBackground: '#ffffff',
+    description: 'Web output · WebP at 82% quality, max 1920 px long edge.',
+  }),
+  email: Object.freeze({
+    quality: 72,
+    maxDimension: '1280',
+    outputFormat: 'jpeg',
+    maxOutputKB: '',
+    jpegBackground: '#ffffff',
+    description: 'Email output · JPEG at 72%, max 1280 px; transparency becomes white.',
+  }),
+  discord: Object.freeze({
+    quality: 82,
+    maxDimension: 'original',
+    outputFormat: 'webp',
+    maxOutputKB: '19456',
+    jpegBackground: '#ffffff',
+    description: 'Discord upload · WebP, 19 MiB per image · safely under 20 MB.',
+  }),
+  thumbnail: Object.freeze({
+    quality: 75,
+    maxDimension: '800',
+    outputFormat: 'webp',
+    maxOutputKB: '',
+    jpegBackground: '#ffffff',
+    description: 'Compact previews · WebP at 75% quality, max 800 px long edge.',
+  }),
+});
