@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc">
+  <title id="title">Super Chainsaw image studio preview</title>
+  <desc id="desc">A browser-local image workspace with a file queue, original and optimized image comparison, quick profiles, and a highlighted size reduction.</desc>
+  <defs>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17271e"/><stop offset="1" stop-color="#294534"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9bcbd9"/><stop offset="1" stop-color="#f4d899"/></linearGradient>
+    <pattern id="checks" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f5f7f1"/><path d="M0 0h12v12H0zm12 12h12v12H12z" fill="#e5ebe1"/></pattern>
+    <clipPath id="left-half" clipPathUnits="userSpaceOnUse"><rect x="90" y="628" width="385" height="205"/></clipPath>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#243729" flood-opacity=".08"/></filter>
+  </defs>
+  <rect width="1440" height="920" fill="#f4f4f0"/>
+  <rect x="0" y="0" width="1440" height="68" fill="#fff"/>
+  <path d="M0 67.5h1440" stroke="#e4e9e3"/>
+  <rect x="48" y="17" width="38" height="34" rx="9" fill="#202923"/>
+  <path d="M53 36h19l4 4h5V29h-5l-3-4h-8l-2 4H53z" fill="none" stroke="#d5f49b" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="70" cy="35" r="3" fill="#819f65"/>
+  <text x="97" y="33" fill="#202923" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">SUPER</text>
+  <text x="97" y="47" fill="#202923" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">CHAINSAW</text>
+  <rect x="595" y="17" width="250" height="34" rx="17" fill="#edf4ea" stroke="#dce8d8"/>
+  <circle cx="613" cy="34" r="4" fill="#6a9a53"/>
+  <text x="626" y="38" fill="#4b6251" font-family="monospace" font-size="10" letter-spacing="1">PRIVATE IMAGE STUDIO · ONLINE</text>
+  <text x="1300" y="39" fill="#647267" font-family="monospace" font-size="11">OPEN SOURCE ↗</text>
+
+  <rect x="48" y="94" width="1344" height="142" rx="20" fill="url(#hero)"/>
+  <text x="84" y="126" fill="#c4ed73" font-family="monospace" font-size="11" letter-spacing="2">IMAGE TOOL · PRIVATE BY DESIGN</text>
+  <text x="84" y="177" fill="#f3f5ec" font-family="Arial,sans-serif" font-size="39" font-weight="700" letter-spacing="-1.8">A sharper cut. <tspan fill="#c4ed73">Smaller files.</tspan></text>
+  <text x="84" y="204" fill="#c7d3c6" font-family="Arial,sans-serif" font-size="14">Make lighter images and transparent cutouts, right in your browser.</text>
+  <rect x="900" y="119" width="430" height="75" rx="13" fill="#ffffff" fill-opacity=".05" stroke="#d9edc5" stroke-opacity=".22"/>
+  <text x="922" y="147" fill="#dce9d4" font-family="monospace" font-size="10" letter-spacing="1.4">CHAIN / DRIVE</text>
+  <text x="922" y="172" fill="#fff" font-family="monospace" font-size="14" font-weight="700">LOCAL MOTOR · NO UPLOAD</text>
+  <rect x="84" y="213" width="318" height="0" fill="none"/>
+  <rect x="84" y="211" width="383" height="0" fill="none"/>
+
+  <text x="50" y="282" fill="#728071" font-family="monospace" font-size="10" letter-spacing="1.7">01 / IMAGE WORKSPACE</text>
+  <text x="50" y="319" fill="#25352a" font-family="Arial,sans-serif" font-size="27" font-weight="600">Your cut, at a glance.</text>
+  <rect x="1160" y="285" width="230" height="32" rx="16" fill="#eef3e9" stroke="#dfe8db"/>
+  <circle cx="1178" cy="301" r="4" fill="#7aa261"/>
+  <text x="1192" y="305" fill="#526653" font-family="monospace" font-size="9" letter-spacing="1">READY WHEN YOU ARE</text>
+  <path d="M50 342h1340" stroke="#dfe6dc"/>
+  <rect x="50" y="355" width="1340" height="37" rx="9" fill="#edf3e9"/>
+  <text x="70" y="379" fill="#3b563f" font-family="monospace" font-size="11" font-weight="700">COMPRESS</text>
+  <text x="201" y="379" fill="#788579" font-family="monospace" font-size="11">REMOVE BACKGROUND</text>
+  <rect x="52" y="390" width="84" height="2" rx="1" fill="#71985e"/>
+
+  <!-- File queue and comparison panel -->
+  <rect x="50" y="415" width="852" height="468" rx="15" fill="#fff" stroke="#dfe7db" filter="url(#shadow)"/>
+  <text x="73" y="449" fill="#6f7d70" font-family="monospace" font-size="9" letter-spacing="1.2">SELECTED IMAGES</text>
+  <text x="73" y="475" fill="#2e4033" font-family="Arial,sans-serif" font-size="17" font-weight="700">1 image · 842 KB</text>
+  <rect x="796" y="439" width="78" height="29" rx="7" fill="#f8faf6" stroke="#dfe7db"/>
+  <text x="811" y="458" fill="#5e705f" font-family="monospace" font-size="9">CLEAR ×</text>
+  <path d="M72 493h808" stroke="#edf1eb"/>
+  <rect x="73" y="507" width="42" height="42" rx="8" fill="#e9f0e5" stroke="#dfe7db"/>
+  <rect x="80" y="515" width="29" height="26" rx="4" fill="#80a06e"/>
+  <path d="M81 534l8-8 7 5 5-7 8 10z" fill="#41644d"/>
+  <circle cx="103" cy="520" r="3" fill="#f6dc9b"/>
+  <text x="128" y="525" fill="#344237" font-family="Arial,sans-serif" font-size="12" font-weight="700">mountain-cabin.jpg</text>
+  <text x="128" y="543" fill="#7a857b" font-family="monospace" font-size="9">960 × 720 · JPG · 842 KB</text>
+  <rect x="72" y="565" width="808" height="294" rx="12" fill="#fbfcfa" stroke="#e1e8de"/>
+  <text x="91" y="590" fill="#6f806c" font-family="monospace" font-size="9" letter-spacing="1.2">FIRST RESULT · LIVE COMPARE</text>
+  <text x="91" y="611" fill="#334338" font-family="Arial,sans-serif" font-size="14" font-weight="700">mountain-cabin.optimized.webp</text>
+  <rect x="790" y="580" width="68" height="22" rx="11" fill="#f0f7e9" stroke="#dce8d4"/>
+  <text x="806" y="595" fill="#63854b" font-family="monospace" font-size="8" letter-spacing="1">READY</text>
+
+  <g transform="translate(90 628)">
+    <rect width="770" height="205" rx="9" fill="url(#sky)"/>
+    <circle cx="655" cy="42" r="25" fill="#f7df9e"/>
+    <path d="M0 122 123 48 236 126 350 60 478 137 580 75 770 143v62H0z" fill="#789985"/>
+    <path d="M0 142 150 93 282 151 427 92 584 160 700 110 770 146v59H0z" fill="#4d7864"/>
+    <path d="M0 169 173 128 322 164 491 128 633 175 770 144v61H0z" fill="#345c49"/>
+    <rect x="295" y="107" width="176" height="82" rx="7" fill="#e7c58b"/>
+    <path d="m281 111 101-75 104 75z" fill="#bd7b58"/>
+    <rect x="365" y="142" width="33" height="47" fill="#f1dfb3"/>
+    <rect x="317" y="124" width="31" height="25" fill="#496451"/>
+    <rect x="419" y="124" width="31" height="25" fill="#496451"/>
+    <path d="m72 170 38-108 39 108zM64 137l46-126 47 126z" fill="#234638"/>
+    <path d="m669 171 32-91 33 91zM662 143l39-108 40 108z" fill="#234638"/>
+  </g>
+  <rect x="90" y="628" width="385" height="205" rx="9" fill="#243729" fill-opacity=".12" clip-path="url(#left-half)"/>
+  <path d="M475 628v205" stroke="#fff" stroke-width="3"/>
+  <circle cx="475" cy="730" r="17" fill="#a3e635" stroke="#fff" stroke-width="3"/>
+  <text x="105" y="650" fill="#fff" font-family="monospace" font-size="8" font-weight="700">ORIGINAL</text>
+  <text x="811" y="650" fill="#fff" font-family="monospace" font-size="8" font-weight="700" text-anchor="end">CUT</text>
+  <rect x="90" y="841" width="770" height="6" rx="3" fill="#e4eadf"/>
+  <rect x="90" y="841" width="385" height="6" rx="3" fill="#a3e635"/>
+  <circle cx="475" cy="844" r="9" fill="#a3e635" stroke="#fff" stroke-width="3"/>
+
+  <!-- Sticky controls -->
+  <rect x="921" y="415" width="469" height="468" rx="15" fill="#fff" stroke="#dfe7db" filter="url(#shadow)"/>
+  <text x="947" y="449" fill="#6f7d70" font-family="monospace" font-size="9" letter-spacing="1.2">CUT PROFILES</text>
+  <text x="947" y="471" fill="#7a857b" font-family="Arial,sans-serif" font-size="10">Balanced defaults · keep format, preserve dimensions.</text>
+  <rect x="946" y="486" width="419" height="42" rx="8" fill="#fff" stroke="#dce4da"/>
+  <text x="962" y="512" fill="#334137" font-family="Arial,sans-serif" font-size="11">Web image · WebP</text>
+  <text x="1342" y="513" fill="#66885b" font-family="monospace" font-size="13">⌄</text>
+  <rect x="946" y="543" width="419" height="42" rx="9" fill="#f8faf6" stroke="#e2e9df"/>
+  <text x="963" y="569" fill="#405443" font-family="monospace" font-size="10" font-weight="700">Fine-Tune Settings</text>
+  <text x="1338" y="568" fill="#829080" font-family="monospace" font-size="8" text-anchor="end">82% · WEBP · 1920 PX</text>
+  <text x="947" y="619" fill="#6f796d" font-family="monospace" font-size="9" letter-spacing="1">CUT DEPTH · QUALITY</text>
+  <text x="1354" y="619" fill="#334537" font-family="monospace" font-size="13" font-weight="700" text-anchor="end">82%</text>
+  <rect x="947" y="640" width="418" height="7" rx="4" fill="#e5ebe1"/>
+  <rect x="947" y="640" width="343" height="7" rx="4" fill="#a3e635"/>
+  <circle cx="1290" cy="644" r="12" fill="#a3e635" stroke="#fff" stroke-width="3"/>
+  <text x="947" y="676" fill="#718071" font-family="monospace" font-size="8">SMALLER FILE</text>
+  <text x="1364" y="676" fill="#718071" font-family="monospace" font-size="8" text-anchor="end">MORE DETAIL</text>
+  <rect x="947" y="700" width="418" height="1" fill="#e8ede5"/>
+  <text x="947" y="728" fill="#6f796d" font-family="monospace" font-size="9" letter-spacing="1">OUTPUT · FORMAT</text>
+  <rect x="947" y="741" width="418" height="40" rx="8" fill="#fff" stroke="#dce4da"/>
+  <text x="962" y="766" fill="#334137" font-family="Arial,sans-serif" font-size="10">WebP · optimized for compact web images</text>
+  <rect x="947" y="805" width="418" height="53" rx="10" fill="#a3e635" stroke="#8ac42a"/>
+  <text x="966" y="837" fill="#1f2a17" font-family="monospace" font-size="13" font-weight="700">RUN CUT · 1 IMAGE</text>
+  <text x="1345" y="837" fill="#1f2a17" font-family="monospace" font-size="17" text-anchor="end">↗</text>
+</svg>
