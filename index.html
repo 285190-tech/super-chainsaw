@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f8f2" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
     <meta name="description" content="Compress images or remove backgrounds locally in your browser. No image uploads." />
     <title>Super Chainsaw — private image tools</title>
   </head>
@@ -14,7 +17,8 @@
           <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 26" role="presentation"><path d="M3 8h19a5 5 0 0 1 5 5v5H3z"/><path d="M7 8V5h6l2 3m8 10h5l2-4h4v6h-6l-2-2"/><circle cx="20" cy="14" r="2.4"/><path d="M3 10h18M4 16h17"/></svg></span>
           <span>SUPER<br />CHAINSAW</span>
         </a>
-        <div class="privacy-pill"><span class="privacy-dot"></span> IMAGE DATA // ON-DEVICE</div>
+        <div class="privacy-pill"><span class="privacy-dot"></span> PRIVATE IMAGE STUDIO <span class="network-status" id="network-status" role="status" aria-live="polite">ONLINE</span></div>
+        <button class="install-app-button" id="install-app" type="button" hidden>Install app <span aria-hidden="true">↓</span></button>
         <a class="github-link" href="https://github.com/285190-tech/super-chainsaw" target="_blank" rel="noreferrer">Open source <span aria-hidden="true">↗</span></a>
       </header>
 
@@ -24,7 +28,7 @@
             <p class="eyebrow"><span>IMAGE TOOL</span> PRIVATE BY DESIGN</p>
             <h1 id="hero-title">A sharper cut.<br /><span>Smaller files.</span></h1>
             <p class="hero-description">Make JPEG, PNG, and WebP images lighter—or cut out backgrounds. Fine-tune quality, dimensions, and format right in your browser.</p>
-            <div class="hero-note"><span aria-hidden="true">✓</span> Local processing · originals stay untouched</div>
+            <div class="hero-note hero-trust-pill"><span aria-hidden="true">✓</span> 100% ON-DEVICE · ORIGINALS UNTOUCHED</div>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="art-grid"></div>
@@ -48,8 +52,7 @@
                 <path class="saw-switch" d="M354 83h20"/>
               </g>
             </svg>
-            <div class="saw-label saw-label-top">CHAIN<br />DRIVE</div>
-            <div class="art-caption">LOCAL MOTOR<br />NO UPLOAD</div>
+            <div class="spec-strip" aria-label="Tool specifications"><span><i>01</i> CHAIN</span><span><i>02</i> DRIVE</span><span><i>03</i> LOCAL MOTOR</span><span><i>04</i> NO UPLOAD</span></div>
             <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✳</div>
           </div>
         </section>
@@ -57,7 +60,7 @@
         <section class="workbench" aria-label="Image tools">
           <div class="section-heading">
             <div><p class="eyebrow"><span>01</span> IMAGE WORKSPACE</p><h2>Get your images ready<span class="lime-dot">.</span></h2></div>
-            <span class="workspace-badge"><span></span> Runs on this device</span>
+            <span class="workspace-badge"><span></span> READY WHEN YOU ARE</span>
           </div>
 
           <div class="tool-tabs" role="tablist" aria-label="Choose an image tool">
@@ -65,146 +68,170 @@
             <button class="tool-tab" id="background-tab" type="button" role="tab" aria-selected="false" aria-controls="background-panel" tabindex="-1">Remove background</button>
           </div>
 
-          <div class="drop-zone" id="drop-zone">
-            <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden />
-            <input id="folder-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" webkitdirectory multiple hidden />
-            <div class="drop-graphic" aria-hidden="true"><svg class="file-glyph saw-upload" viewBox="0 0 50 44" aria-hidden="true"><path d="M6 27h23v10H6z"/><path d="M8 27v-5h19v5"/><path d="M29 27h9l4-5h3v13h-9l-3-3h-4"/><circle cx="31" cy="32" r="2"/><path d="M18 21V7m-6 6 6-6 6 6"/></svg><span class="drop-ring"></span></div>
-            <div class="drop-copy"><h3>Drop images to get started</h3><p>JPEG, PNG, or WebP · You can also paste an image · Nothing gets uploaded</p></div>
-            <div class="drop-actions"><button class="button button-dark" id="choose-files" type="button">Browse images <span>＋</span></button><button class="button button-outline" id="choose-folder" type="button">Select a folder <span>↗</span></button></div>
-            <div class="drop-foot"><span>JPEG · PNG · WEBP</span><span>NO UPLOADS · NO TRACKING</span></div>
-          </div>
+          <div class="studio-grid" id="studio-grid">
+            <div class="drop-zone studio-upload" id="drop-zone">
+              <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden />
+              <input id="folder-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" webkitdirectory multiple hidden />
+              <div class="drop-graphic" aria-hidden="true"><svg class="file-glyph saw-upload" viewBox="0 0 50 44" aria-hidden="true"><path d="M6 27h23v10H6z"/><path d="M8 27v-5h19v5"/><path d="M29 27h9l4-5h3v13h-9l-3-3h-4"/><circle cx="31" cy="32" r="2"/><path d="M18 21V7m-6 6 6-6 6 6"/></svg><span class="drop-ring"></span></div>
+              <div class="drop-copy"><h3 id="drop-title">Drop images to get started</h3><p id="drop-description">JPEG, PNG, or WebP · You can also paste an image</p></div>
+              <div class="drop-actions"><button class="button button-dark" id="choose-files" type="button">Browse images <span>＋</span></button><button class="button button-outline" id="choose-folder" type="button">Select a folder <span>↗</span></button></div>
+              <div class="drop-foot"><span>JPEG · PNG · WEBP</span><span>DROP OR BROWSE</span></div>
+            </div>
 
-          <div class="file-panel" id="file-panel" hidden>
-            <div class="file-panel-head"><div><span class="panel-kicker">SELECTED IMAGES</span><h3><span id="file-count">0</span> images <span class="middot">·</span> <span id="total-size">0 B</span></h3></div><div class="file-panel-tools"><label for="file-sort">Sort</label><select id="file-sort"><option value="largest">Largest first</option><option value="name">Name A–Z</option><option value="smallest">Smallest first</option></select><button class="text-button" id="clear-files" type="button">Clear all <span>×</span></button></div></div>
-            <ul class="file-list" id="file-list" aria-label="Selected images"></ul>
-            <div class="file-panel-foot"><span class="safe-icon">✓</span> Ready for local processing</div>
-          </div>
-
-          <section class="tool-panel" id="compress-panel" role="tabpanel" aria-labelledby="compress-tab" tabindex="0">
-          <div class="preset-row">
-            <div class="preset-copy"><label class="panel-kicker" for="preset-select">CUT PROFILES</label><p id="preset-description">Balanced defaults · keep format, preserve dimensions.</p></div>
-            <div class="preset-select-wrap"><select id="preset-select" aria-describedby="preset-description"><option value="balanced">Balanced · keep original</option><option value="web">Web image · WebP</option><option value="email">Email · JPEG 1280 px</option><option value="thumbnail">Thumbnail · compact WebP</option><option value="social">Social post · 1080 px</option><option value="photo">Compact photo · AVIF</option><option value="messenger">Messaging · under 4 MB</option><option value="discord">Discord · under 20 MB</option><option value="custom">Custom settings</option></select><span>⌄</span></div>
-          </div>
-          <div class="custom-tools-row">
-            <label class="filename-control" for="filename-pattern">
-              <span class="panel-kicker">OUTPUT NAME</span>
-              <input id="filename-pattern" type="text" maxlength="160" value="{name}.optimized.{ext}" aria-describedby="filename-help" />
-              <span id="filename-help">Tokens: {name}, {ext}, {width}, {height}, {quality}, {index}</span>
-            </label>
-            <details class="profile-library">
-              <summary>Saved cut profiles <span id="profile-count">0</span></summary>
-              <div class="profile-controls">
-                <input id="profile-name" type="text" maxlength="40" placeholder="Profile name" aria-label="Name for saved profile" />
-                <button class="profile-action" id="save-profile" type="button">Save settings</button>
-                <select id="profile-select" aria-label="Saved profiles"><option value="">Choose profile</option></select>
-                <button class="profile-action" id="load-profile" type="button">Load</button>
-                <button class="profile-action" id="delete-profile" type="button">Delete</button>
-                <button class="profile-action" id="export-profiles" type="button">Export</button>
-                <label class="profile-action profile-import" for="import-profiles">Import<input id="import-profiles" type="file" accept="application/json,.json" hidden /></label>
+            <div class="studio-results" id="studio-results" hidden>
+              <div class="file-panel" id="file-panel" hidden>
+                <div class="file-panel-head"><div><span class="panel-kicker">SELECTED IMAGES</span><h3><span id="file-count">0</span> images <span class="middot">·</span> <span id="total-size">0 B</span></h3></div><div class="file-panel-tools"><label for="file-sort">Sort</label><select id="file-sort"><option value="largest">Largest first</option><option value="name">Name A–Z</option><option value="smallest">Smallest first</option></select><button class="text-button" id="clear-files" type="button">Clear all <span>×</span></button></div></div>
+                <ul class="file-list" id="file-list" aria-label="Selected images"></ul>
+                <div class="file-panel-foot"><span class="safe-icon">✓</span> Queue ready · select a cut profile</div>
               </div>
-              <p id="profile-status" role="status" aria-live="polite"></p>
-            </details>
-          </div>
-          <div class="options-row">
-            <div class="compression-choice quality-control">
-              <label class="panel-kicker" for="quality-slider">CUT DEPTH · QUALITY <span id="quality-value">82</span>%</label>
-              <input id="quality-slider" type="range" min="35" max="95" value="82" />
-              <div class="range-labels"><span>SMALLER FILE</span><span>MORE DETAIL</span></div>
-              <p id="quality-description">Quality tunes JPEG, WebP, and AVIF. PNG is re-encoded losslessly.</p>
+
+              <div class="progress-card" id="progress-card" hidden aria-live="polite">
+                <div class="progress-top"><span id="progress-title">Optimizing images…</span><span id="progress-percent">0%</span></div>
+                <div class="progress-track" id="batch-progress" role="progressbar" aria-label="Image batch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-bar"></div></div>
+                <div class="progress-bottom"><span id="progress-detail">Working locally</span><span id="progress-output">0 / 0 processed</span><span id="progress-eta">Time estimate starts after the first image</span></div>
+                <button class="progress-cancel" id="cancel-optimization" type="button">Finish this image, then stop</button>
+              </div>
+
+              <section class="studio-compare" id="studio-compare" aria-label="Before and after preview" hidden>
+                <div class="studio-compare-head"><div><p class="panel-kicker">FIRST RESULT · LIVE COMPARE</p><h3 id="studio-compare-title">Original / optimized</h3><p id="studio-compare-meta"></p></div><span class="compare-ready">READY</span></div>
+                <div class="compare-view" id="studio-compare-view" style="--split: 50%">
+                  <img class="compare-image compare-output" id="studio-preview-output" alt="Optimized image preview" />
+                  <img class="compare-image compare-original" id="studio-preview-original" alt="Original image preview" />
+                  <span class="compare-divider" aria-hidden="true"><i>↔</i></span>
+                  <span class="compare-label compare-label-before">ORIGINAL</span>
+                  <span class="compare-label compare-label-after">CUT</span>
+                </div>
+                <label class="compare-slider-label" for="studio-compare-slider">Drag to reveal original / cut</label>
+                <input class="compare-slider" id="studio-compare-slider" type="range" min="0" max="100" value="50" aria-label="Reveal the original image" />
+              </section>
+
+              <div class="result-card result-summary" id="result-card" hidden aria-live="polite">
+                <div class="result-icon" aria-hidden="true">✓</div>
+                <div class="result-copy"><p class="panel-kicker">CUT COMPLETE · ORIGINALS SAFE</p><h3 id="result-title">Your images are ready.</h3><p id="result-detail"></p></div>
+                <div class="result-stats" id="result-stats" hidden>
+                  <div><span>OUTPUT SIZE</span><strong id="result-output-size">—</strong></div>
+                  <div><span>NET SIZE CHANGE</span><strong class="size-change-badge" id="result-saved-size">—</strong></div>
+                  <div><span>FILES READY</span><strong id="result-ready-count">—</strong></div>
+                </div>
+                <button class="button button-outline result-use" id="use-results" type="button" hidden>Compress these PNGs <span>↗</span></button>
+                <button class="button result-all" id="download-all" type="button" disabled>Download ZIP <span>↓</span></button>
+              </div>
+              <div class="result-controls" id="result-controls" hidden>
+                <div class="result-filters" role="group" aria-label="Filter image results">
+                  <button class="result-filter is-active" type="button" data-result-filter="all" aria-pressed="true">All <span>0</span></button>
+                  <button class="result-filter" type="button" data-result-filter="smaller" aria-pressed="false">Smaller <span>0</span></button>
+                  <button class="result-filter" type="button" data-result-filter="not-smaller" aria-pressed="false">No size win <span>0</span></button>
+                  <button class="result-filter" type="button" data-result-filter="failed" aria-pressed="false">Failed <span>0</span></button>
+                </div>
+                <div class="result-recovery">
+                  <input id="result-search" type="search" placeholder="Find a file…" aria-label="Search image results" />
+                  <button class="result-retry" id="retry-failed" type="button" disabled>Retry failed</button>
+                  <button class="result-dismiss" id="remove-failed" type="button" disabled>Remove failed</button>
+                </div>
+              </div>
+              <p class="bulk-download-status" id="bulk-download-status" role="status" aria-live="polite" hidden></p>
+              <div class="zip-progress-wrap" id="zip-progress-wrap" hidden><progress id="zip-progress" max="100" value="0" aria-label="ZIP archive progress"></progress><span id="zip-progress-label"></span></div>
+              <ul class="result-list" id="result-list" aria-label="Optimized image downloads" hidden></ul>
+              <p class="error-message" id="error-message" role="alert" hidden></p>
             </div>
-            <div class="resize-control">
-              <label class="panel-kicker" for="resize-mode">BAR LENGTH · DIMENSION</label>
-              <div class="select-wrap"><select id="resize-mode"><option value="original">Keep original size</option><option value="2560">Long edge · 2560 px</option><option value="1920">Long edge · 1920 px</option><option value="1280">Long edge · 1280 px</option><option value="1080">Long edge · 1080 px</option><option value="800">Long edge · 800 px</option><option value="custom">Custom limit…</option></select><span class="select-chevron">⌄</span></div>
-              <div class="custom-size-wrap" id="custom-size-wrap" hidden><input id="custom-max" type="number" min="64" max="12000" step="1" value="1600" aria-label="Maximum long edge in pixels" /><span>px max edge</span></div>
-              <p id="resize-description">Original pixel dimensions are preserved.</p>
-            </div>
-            <div class="target-control">
-              <label class="panel-kicker" for="target-kb">MAX FILE SIZE <span>OPTIONAL</span></label>
-              <div class="target-input-wrap"><input id="target-kb" type="number" min="1" max="500000" step="1" placeholder="e.g. 250" /><span>KB</span></div>
-              <p id="target-description">Discord profile keeps each image below 20 MB when possible.</p>
-            </div>
-            <div class="format-details">
-              <label class="panel-kicker" for="output-format">OUTPUT · FORMAT</label>
-              <div class="select-wrap"><select id="output-format"><option value="original">Keep original</option><option value="webp">Convert to WebP</option><option value="avif">Convert to AVIF</option><option value="jpeg">Convert to JPEG</option><option value="png">Convert to PNG</option></select><span class="select-chevron">⌄</span></div>
-              <div class="background-control" id="background-control" hidden><label for="jpeg-background">JPEG background</label><input id="jpeg-background" type="color" value="#ffffff" /></div>
-              <p id="format-description">Each image keeps its input format.</p>
-            </div>
+
+            <aside class="studio-controls" aria-label="Cut control panel">
+              <section class="tool-panel" id="compress-panel" role="tabpanel" aria-labelledby="compress-tab" tabindex="0">
+                <div class="preset-row">
+                  <div class="preset-copy"><label class="panel-kicker" for="preset-select">CUT PROFILES</label><p id="preset-description">Balanced defaults · keep format, preserve dimensions.</p></div>
+                  <div class="preset-select-wrap"><select id="preset-select" aria-describedby="preset-description"><option value="balanced">Balanced · keep original</option><option value="web">Web image · WebP</option><option value="email">Email · JPEG 1280 px</option><option value="thumbnail">Thumbnail · compact WebP</option><option value="social">Social post · 1080 px</option><option value="photo">Compact photo · AVIF</option><option value="messenger">Messaging · under 4 MB</option><option value="discord">Discord · under 20 MB</option><option value="custom">Custom settings</option></select><span>⌄</span></div>
+                </div>
+                <details class="fine-tune" id="fine-tune">
+                  <summary>Fine-Tune Settings <span id="fine-tune-summary">82% · Original size</span></summary>
+                  <div class="fine-tune-content">
+                    <div class="custom-tools-row">
+                      <label class="filename-control" for="filename-pattern">
+                        <span class="panel-kicker">OUTPUT NAME</span>
+                        <input id="filename-pattern" type="text" maxlength="160" value="{name}.optimized.{ext}" aria-describedby="filename-help" />
+                        <span id="filename-help">Tokens: {name}, {ext}, {width}, {height}, {quality}, {index}</span>
+                      </label>
+                      <details class="profile-library">
+                        <summary>Saved cut profiles <span id="profile-count">0</span></summary>
+                        <div class="profile-controls">
+                          <input id="profile-name" type="text" maxlength="40" placeholder="Profile name" aria-label="Name for saved profile" />
+                          <button class="profile-action" id="save-profile" type="button">Save settings</button>
+                          <select id="profile-select" aria-label="Saved profiles"><option value="">Choose profile</option></select>
+                          <button class="profile-action" id="load-profile" type="button">Load</button>
+                          <button class="profile-action" id="delete-profile" type="button">Delete</button>
+                          <button class="profile-action" id="export-profiles" type="button">Export</button>
+                          <label class="profile-action profile-import" for="import-profiles">Import<input id="import-profiles" type="file" accept="application/json,.json" hidden /></label>
+                        </div>
+                        <p id="profile-status" role="status" aria-live="polite"></p>
+                      </details>
+                    </div>
+                    <div class="options-row">
+                      <div class="compression-choice quality-control">
+                        <label class="panel-kicker" for="quality-slider">CUT DEPTH · QUALITY <span id="quality-value">82</span>%</label>
+                        <input id="quality-slider" type="range" min="35" max="95" value="82" />
+                        <div class="range-labels"><span>SMALLER FILE</span><span>MORE DETAIL</span></div>
+                        <p id="quality-description">Quality tunes JPEG, WebP, and AVIF. PNG is re-encoded losslessly.</p>
+                      </div>
+                      <div class="resize-control">
+                        <label class="panel-kicker" for="resize-mode">BAR LENGTH · DIMENSION</label>
+                        <div class="select-wrap"><select id="resize-mode"><option value="original">Keep original size</option><option value="2560">Long edge · 2560 px</option><option value="1920">Long edge · 1920 px</option><option value="1280">Long edge · 1280 px</option><option value="1080">Long edge · 1080 px</option><option value="800">Long edge · 800 px</option><option value="custom">Custom limit…</option></select><span class="select-chevron">⌄</span></div>
+                        <div class="custom-size-wrap" id="custom-size-wrap" hidden><input id="custom-max" type="number" min="64" max="12000" step="1" value="1600" aria-label="Maximum long edge in pixels" /><span>px max edge</span></div>
+                        <p id="resize-description">Original pixel dimensions are preserved.</p>
+                      </div>
+                      <div class="target-control">
+                        <label class="panel-kicker" for="target-kb">MAX FILE SIZE <span>OPTIONAL</span></label>
+                        <div class="target-input-wrap"><input id="target-kb" type="number" min="1" max="500000" step="1" placeholder="e.g. 250" /><span>KB</span></div>
+                        <p id="target-description">Discord profile keeps each image below 20 MB when possible.</p>
+                      </div>
+                      <div class="format-details">
+                        <label class="panel-kicker" for="output-format">OUTPUT · FORMAT</label>
+                        <div class="select-wrap"><select id="output-format"><option value="original">Keep original</option><option value="webp">Convert to WebP</option><option value="avif">Convert to AVIF</option><option value="jpeg">Convert to JPEG</option><option value="png">Convert to PNG</option></select><span class="select-chevron">⌄</span></div>
+                        <div class="background-control" id="background-control" hidden><label for="jpeg-background">JPEG background</label><input id="jpeg-background" type="color" value="#ffffff" /></div>
+                        <p id="format-description">Each image keeps its input format.</p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+                <div class="action-row compress-action-row">
+                  <div class="action-note"><span class="sparkle">✳</span><span>Ready for a clean cut.<br /><b>Choose a profile or fine-tune.</b></span></div>
+                  <div class="action-buttons"><button class="button button-primary" id="compress-button" type="button" disabled><span id="compress-label">Add images to start</span><span class="button-arrow">↗</span></button></div>
+                </div>
+              </section>
+
+              <section class="tool-panel background-tool-panel" id="background-panel" role="tabpanel" aria-labelledby="background-tab" tabindex="0" hidden>
+                <div class="background-intro"><p class="panel-kicker">ON-DEVICE CUTOUT</p><h3>Make the subject transparent.</h3><p>Creates transparent PNG copies. Background removal runs locally after the model is downloaded.</p></div>
+                <div class="mask-control">
+                  <label class="panel-kicker" for="mask-threshold">EDGE CLEANUP <span id="mask-threshold-value">8%</span></label>
+                  <input id="mask-threshold" type="range" min="0" max="35" value="8" aria-describedby="mask-threshold-description" />
+                  <div class="range-labels"><span>KEEP FINE DETAIL</span><span>TRIM FRINGE</span></div>
+                  <p id="mask-threshold-description">Raise the threshold to remove faint background haze; lower it to retain wispy edges.</p>
+                </div>
+                <div class="action-row background-action-row">
+                  <div class="action-note"><span class="sparkle">✳</span><span>Subject mask ready.<br /><b>Set edge cleanup if needed.</b></span></div>
+                  <div class="action-buttons"><button class="button button-primary button-remove-bg" id="remove-background-button" type="button" disabled><span>Remove backgrounds</span><span aria-hidden="true">◒</span></button></div>
+                </div>
+                <p class="background-removal-note">First use downloads the U²-NetP model; it is cached for future sessions.</p>
+              </section>
+            </aside>
+
+            <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+              <div class="preview-dialog-head"><div><p class="panel-kicker">CUT QUALITY CHECK</p><h3 id="preview-title">Original / optimized</h3><p id="preview-meta"></p></div><button class="preview-close" id="preview-close" type="button" aria-label="Close preview" autofocus>×</button></div>
+              <div class="compare-view" id="compare-view" style="--split: 50%">
+                <img class="compare-image compare-output" id="preview-optimized" alt="Optimized image" />
+                <img class="compare-image compare-original" id="preview-original" alt="Original image" />
+                <span class="compare-divider" aria-hidden="true"><i>↔</i></span>
+                <span class="compare-label compare-label-before">ORIGINAL</span>
+                <span class="compare-label compare-label-after">OPTIMIZED</span>
+              </div>
+              <label class="compare-slider-label" for="compare-slider">Drag the handle to compare original and optimized</label>
+              <input class="compare-slider" id="compare-slider" type="range" min="0" max="100" value="50" aria-label="Original image reveal percentage" />
+            </dialog>
           </div>
 
-          <div class="action-row">
-            <div class="action-note"><span class="sparkle">✳</span><span>Clean cuts, no collateral.<br /><b>Your originals stay untouched.</b><br /><span class="shortcut-hint">⌘/Ctrl + Enter run · ⌘/Ctrl + O add files</span></span></div>
-            <div class="action-buttons"><button class="button button-primary" id="compress-button" type="button" disabled><span id="compress-label">Add images to start</span><span class="button-arrow">↗</span></button></div>
-          </div>
-          </section>
-
-          <section class="tool-panel background-tool-panel" id="background-panel" role="tabpanel" aria-labelledby="background-tab" tabindex="0" hidden>
-            <div class="background-intro"><p class="panel-kicker">ON-DEVICE CUTOUT</p><h3>Make the subject transparent.</h3><p>Creates transparent PNG copies. Background removal runs locally after the model is downloaded.</p></div>
-            <div class="mask-control">
-              <label class="panel-kicker" for="mask-threshold">EDGE CLEANUP <span id="mask-threshold-value">8%</span></label>
-              <input id="mask-threshold" type="range" min="0" max="35" value="8" aria-describedby="mask-threshold-description" />
-              <div class="range-labels"><span>KEEP FINE DETAIL</span><span>TRIM FRINGE</span></div>
-              <p id="mask-threshold-description">Raise the threshold to remove faint background haze; lower it to retain wispy edges.</p>
-            </div>
-            <div class="action-row background-action-row">
-              <div class="action-note"><span class="sparkle">✳</span><span>Automatic subject masking.<br /><b>Original files stay untouched.</b></span></div>
-              <div class="action-buttons"><button class="button button-primary button-remove-bg" id="remove-background-button" type="button" disabled><span>Remove backgrounds</span><span aria-hidden="true">◒</span></button></div>
-            </div>
-            <p class="background-removal-note">First use downloads the U²-NetP model; your images are never sent. The model is cached for future sessions.</p>
-          </section>
-
-          <div class="progress-card" id="progress-card" hidden aria-live="polite">
-            <div class="progress-top"><span id="progress-title">Optimizing images…</span><span id="progress-percent">0%</span></div>
-            <div class="progress-track"><div id="progress-bar"></div></div>
-            <div class="progress-bottom"><span id="progress-detail">Working locally</span><span id="progress-output">0 / 0 processed</span><span id="progress-eta">Time estimate starts after the first image</span></div>
-            <button class="progress-cancel" id="cancel-optimization" type="button">Finish this image, then stop</button>
-          </div>
-
-          <div class="result-card result-summary" id="result-card" hidden aria-live="polite">
-            <div class="result-icon" aria-hidden="true">✓</div>
-            <div class="result-copy"><p class="panel-kicker">CUT COMPLETE · ORIGINALS SAFE</p><h3 id="result-title">Your images are ready.</h3><p id="result-detail"></p></div>
-            <div class="result-stats" id="result-stats" hidden>
-              <div><span>OUTPUT SIZE</span><strong id="result-output-size">—</strong></div>
-              <div><span>NET SIZE CHANGE</span><strong id="result-saved-size">—</strong></div>
-              <div><span>FILES READY</span><strong id="result-ready-count">—</strong></div>
-            </div>
-            <button class="button button-outline result-use" id="use-results" type="button" hidden>Compress these PNGs <span>↗</span></button>
-            <button class="button button-outline result-all" id="download-all" type="button" disabled>Download ZIP <span>↓</span></button>
-          </div>
-          <div class="result-controls" id="result-controls" hidden>
-            <div class="result-filters" role="group" aria-label="Filter image results">
-              <button class="result-filter is-active" type="button" data-result-filter="all" aria-pressed="true">All <span>0</span></button>
-              <button class="result-filter" type="button" data-result-filter="smaller" aria-pressed="false">Smaller <span>0</span></button>
-              <button class="result-filter" type="button" data-result-filter="not-smaller" aria-pressed="false">No size win <span>0</span></button>
-              <button class="result-filter" type="button" data-result-filter="failed" aria-pressed="false">Failed <span>0</span></button>
-            </div>
-            <div class="result-recovery">
-              <input id="result-search" type="search" placeholder="Find a file…" aria-label="Search image results" />
-              <button class="result-retry" id="retry-failed" type="button" disabled>Retry failed</button>
-              <button class="result-dismiss" id="remove-failed" type="button" disabled>Remove failed</button>
-            </div>
-          </div>
-          <p class="bulk-download-status" id="bulk-download-status" role="status" aria-live="polite" hidden></p>
-          <div class="zip-progress-wrap" id="zip-progress-wrap" hidden><progress id="zip-progress" max="100" value="0" aria-label="ZIP archive progress"></progress><span id="zip-progress-label"></span></div>
-          <ul class="result-list" id="result-list" aria-label="Optimized image downloads" hidden></ul>
-          <p class="error-message" id="error-message" role="alert" hidden></p>
-
-          <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
-            <div class="preview-dialog-head"><div><p class="panel-kicker">CUT QUALITY CHECK</p><h3 id="preview-title">Original / optimized</h3><p id="preview-meta"></p></div><button class="preview-close" id="preview-close" type="button" aria-label="Close preview" autofocus>×</button></div>
-            <div class="compare-view" id="compare-view" style="--split: 50%">
-              <img class="compare-image compare-output" id="preview-optimized" alt="Optimized image" />
-              <img class="compare-image compare-original" id="preview-original" alt="Original image" />
-              <span class="compare-divider" aria-hidden="true"><i>↔</i></span>
-              <span class="compare-label compare-label-before">ORIGINAL</span>
-              <span class="compare-label compare-label-after">OPTIMIZED</span>
-            </div>
-            <label class="compare-slider-label" for="compare-slider">Drag the handle to compare original and optimized</label>
-            <input class="compare-slider" id="compare-slider" type="range" min="0" max="100" value="50" aria-label="Original image reveal percentage" />
-          </dialog>
         </section>
 
         <section class="how-it-works" aria-label="How it works">
           <div class="how-title"><p class="eyebrow"><span>03</span> SAFETY FIRST · PIXELS SECOND</p><h2>Clean cut.<br />Lighter load.</h2></div>
-          <div class="feature"><span class="feature-number">01 / PRIVATE</span><div class="feature-icon">⌂</div><h3>Stays on your device</h3><p>Images are decoded and optimized in your browser. There is no upload, account, or server in the middle.</p></div>
+          <div class="feature"><span class="feature-number">01 / PRIVATE</span><div class="feature-icon">⌂</div><h3>Stays on your device</h3><p>Images are decoded and optimized on your device. Install the app and return offline; codecs cache as used. Background removal needs its model downloaded once.</p></div>
           <div class="feature"><span class="feature-number">02 / TUNED ENGINES</span><div class="feature-icon">⚙</div><h3>Purpose-built codecs</h3><p>MozJPEG, high-effort WebP, and lossless OxiPNG each get settings tuned for smaller output. Encoding runs off the main thread when supported.</p></div>
           <div class="feature"><span class="feature-number">03 / NON-DESTRUCTIVE</span><div class="feature-icon">↗</div><h3>Originals stay yours</h3><p>Optimized copies download separately. Metadata is removed; JPEG and WebP use adjustable quality.</p></div>
         </section>

@@ -63,10 +63,13 @@ export function chooseSmallerOutput(original, candidate) {
   return candidate.size < original.size ? candidate : original;
 }
 
-export async function encodeAtTargetSize(imageData, mimeType, quality, maxOutputBytes, encoder) {
+export async function encodeAtTargetSize(imageData, mimeType, quality, maxOutputBytes, encoder, onProgress = null) {
   const maxQuality = Math.max(0.2, Math.min(1, quality));
   let smallest = null;
+  let encodePass = 0;
   const encode = async (candidateQuality) => {
+    encodePass += 1;
+    await onProgress?.(`Encoding quality pass ${encodePass}…`);
     const blob = new Blob([await encoder(imageData, mimeType, candidateQuality)], { type: mimeType });
     if (!smallest || blob.size < smallest.blob.size) smallest = { blob, quality: candidateQuality };
     return blob;
@@ -115,6 +118,7 @@ export async function compressImage(file, {
   jpegBackground = '#ffffff',
   encoder = encodeRaster,
   maxOutputBytes = null,
+  onProgress = null,
 } = {}) {
   const sourceMimeType = imageFormat(file.name);
   if (!sourceMimeType) throw new Error('Unsupported format. Choose a JPEG, PNG, or WebP image.');
@@ -129,11 +133,13 @@ export async function compressImage(file, {
     throw new RangeError('The target file size must be a positive whole number of bytes.');
   }
   if (!/^#[0-9a-f]{6}$/i.test(jpegBackground)) throw new Error('Choose a valid JPEG background color.');
+  await onProgress?.('Checking image data…');
   await assertStaticImage(file, sourceMimeType);
 
   let bitmap;
   let canvas;
   try {
+    await onProgress?.('Decoding image…');
     bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
     if (!bitmap.width || !bitmap.height) throw new Error('This image has no readable pixel data.');
     const scale = maxDimension === null
@@ -151,11 +157,13 @@ export async function compressImage(file, {
     if (!context) throw new Error('This browser cannot prepare images for compression.');
 
     const lossyFormat = targetMimeType === 'image/jpeg' || targetMimeType === 'image/webp' || targetMimeType === 'image/avif';
+    await onProgress?.(`Preparing ${initialWidth}×${initialHeight} pixels…`);
     let candidate;
     let targetResult = null;
     let resizeRounds = 0;
     const maxResizeRounds = maxOutputBytes === null ? 0 : 10;
     while (true) {
+      if (resizeRounds > 0) await onProgress?.(`Resizing to ${targetWidth}×${targetHeight} to approach the size limit…`);
       canvas.width = targetWidth;
       canvas.height = targetHeight;
       if (targetMimeType === 'image/jpeg') {
@@ -165,8 +173,9 @@ export async function compressImage(file, {
       context.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
       const imageData = context.getImageData(0, 0, targetWidth, targetHeight);
       targetResult = maxOutputBytes !== null && lossyFormat
-        ? await encodeAtTargetSize(imageData, targetMimeType, quality, maxOutputBytes, encoder)
+        ? await encodeAtTargetSize(imageData, targetMimeType, quality, maxOutputBytes, encoder, onProgress)
         : null;
+      if (!targetResult) await onProgress?.(`Encoding ${targetMimeType.replace('image/', '').toUpperCase()}…`);
       candidate = targetResult?.blob
         || new Blob([await encoder(imageData, targetMimeType, quality)], { type: targetMimeType });
 

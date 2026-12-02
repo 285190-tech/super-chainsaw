@@ -25,9 +25,11 @@ test('converts to AVIF with the selected quality and correct MIME type', async (
     else globalThis.document = oldDocument;
   });
 
+  const progress = [];
   const result = await compressImage(new File([new Uint8Array(10)], 'photo.jpg'), {
     outputFormat: 'avif',
     quality: 0.71,
+    onProgress: (stage) => progress.push(stage),
     encoder: async (_pixels, mimeType, quality) => {
       assert.equal(mimeType, 'image/avif');
       assert.equal(quality, 0.71);
@@ -37,4 +39,10 @@ test('converts to AVIF with the selected quality and correct MIME type', async (
   assert.equal(result.mimeType, 'image/avif');
   assert.equal(result.converted, true);
   assert.equal(result.blob.type, 'image/avif');
+  assert.deepEqual(progress, [
+    'Checking image data…',
+    'Decoding image…',
+    'Preparing 16×12 pixels…',
+    'Encoding AVIF…',
+  ]);
 });

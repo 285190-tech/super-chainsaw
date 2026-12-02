@@ -4,6 +4,8 @@ import './background-removal.css';
 import './tool-tabs.css';
 import './results.css';
 import './power-tools.css';
+import './pwa.css';
+import './studio.css';
 import { compressImage, imageFormat } from './image-compress.js';
 import { renderOutputName } from './output-names.js';
 import { normalizeProfile, parseProfiles, serializeProfiles } from './settings-profiles.js';
@@ -12,9 +14,66 @@ import { createImageArchive } from './archive.js';
 import { removeBackground } from './background-removal.js';
 
 const $ = (selector) => document.querySelector(selector);
+const installAppButton = $('#install-app');
+const networkStatus = $('#network-status');
+let installPromptEvent = null;
+
+function updateNetworkStatus() {
+  const offline = !navigator.onLine;
+  networkStatus.textContent = offline ? 'OFFLINE' : 'ONLINE';
+  networkStatus.classList.toggle('is-offline', offline);
+  networkStatus.title = offline
+    ? 'Image compression stays on this device. Background removal needs its model downloaded once.'
+    : 'No image data is uploaded.';
+}
+
+updateNetworkStatus();
+window.addEventListener('online', updateNetworkStatus);
+window.addEventListener('offline', updateNetworkStatus);
+window.addEventListener('beforeinstallprompt', (event) => {
+  if (window.matchMedia('(display-mode: standalone)').matches) return;
+  event.preventDefault();
+  installPromptEvent = event;
+  installAppButton.hidden = false;
+});
+window.addEventListener('appinstalled', () => {
+  installPromptEvent = null;
+  installAppButton.hidden = true;
+  networkStatus.title = 'Installed. Your local image tools are ready from your home screen.';
+});
+installAppButton.addEventListener('click', async () => {
+  if (!installPromptEvent) return;
+  const prompt = installPromptEvent;
+  installPromptEvent = null;
+  installAppButton.disabled = true;
+  try {
+    await prompt.prompt();
+    const choice = await prompt.userChoice;
+    installAppButton.hidden = choice.outcome === 'accepted';
+  } catch {
+    installAppButton.hidden = true;
+  } finally {
+    installAppButton.disabled = false;
+  }
+});
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(() => navigator.serviceWorker.addEventListener('controllerchange', updateNetworkStatus))
+      .catch(() => { networkStatus.title = 'Offline caching is unavailable; the tools still work online.'; });
+  }, { once: true });
+}
+
 const fileInput = $('#file-input');
 const folderInput = $('#folder-input');
 const dropZone = $('#drop-zone');
+const studioGrid = $('#studio-grid');
+const studioResults = $('#studio-results');
+const dropTitle = $('#drop-title');
+const dropDescription = $('#drop-description');
+const studioCompare = $('#studio-compare');
+const studioCompareView = $('#studio-compare-view');
 const filePanel = $('#file-panel');
 const fileList = $('#file-list');
 const fileSort = $('#file-sort');
@@ -23,9 +82,17 @@ const removeBackgroundButton = $('#remove-background-button');
 const compressLabel = $('#compress-label');
 const clearButton = $('#clear-files');
 const progressCard = $('#progress-card');
+const batchProgress = $('#batch-progress');
 const resultCard = $('#result-card');
 const resultList = $('#result-list');
 const resultStats = $('#result-stats');
+const resultSavedSize = $('#result-saved-size');
+const studioPreviewOriginal = $('#studio-preview-original');
+const studioPreviewOutput = $('#studio-preview-output');
+const studioCompareSlider = $('#studio-compare-slider');
+const studioCompareMeta = $('#studio-compare-meta');
+const studioCompareTitle = $('#studio-compare-title');
+const fineTuneSummary = $('#fine-tune-summary');
 const compareSlider = $('#compare-slider');
 const compareView = $('#compare-view');
 const errorMessage = $('#error-message');
@@ -78,6 +145,7 @@ let activeResultFilter = 'all';
 let activeResultMode = 'compress';
 let runStartedAt = 0;
 let originalPreviewUrl = null;
+let studioOriginalUrl = null;
 const PROFILE_STORAGE_KEY = 'super-chainsaw-cut-profiles-v1';
 let savedProfiles = [];
 try {
@@ -175,6 +243,16 @@ function releaseOriginalPreview() {
 function clearResults() {
   if (previewDialog.open) previewDialog.close();
   releaseOriginalPreview();
+  if (studioOriginalUrl) URL.revokeObjectURL(studioOriginalUrl);
+  studioOriginalUrl = null;
+  studioPreviewOriginal.removeAttribute('src');
+  studioPreviewOutput.removeAttribute('src');
+  studioCompare.hidden = true;
+  studioCompareTitle.textContent = 'Original / optimized';
+  studioCompareMeta.textContent = '';
+  studioCompareView.style.setProperty('--split', '50%');
+  studioCompareSlider.value = '50';
+  resultSavedSize.classList.remove('is-saved', 'is-increase');
   resultUrls.forEach((url) => URL.revokeObjectURL(url));
   resultUrls = [];
   completedResults = [];
@@ -279,12 +357,19 @@ function renderFiles() {
   fileSort.disabled = selectedFiles.length < 2 || isOptimizing;
   $('#file-count').textContent = selectedFiles.length.toLocaleString();
   $('#total-size').textContent = formatBytes(bytes);
+  studioGrid.classList.toggle('has-files', selectedFiles.length > 0);
+  studioResults.hidden = selectedFiles.length === 0;
+  dropZone.classList.toggle('has-files', selectedFiles.length > 0);
+  dropTitle.textContent = selectedFiles.length ? 'Drop more images to add to this cut' : 'Drop images to get started';
+  dropDescription.textContent = selectedFiles.length
+    ? 'JPEG, PNG, or WebP · Continue building the batch'
+    : 'JPEG, PNG, or WebP · You can also paste an image';
   filePanel.hidden = selectedFiles.length === 0;
   compressButton.disabled = selectedFiles.length === 0;
   removeBackgroundButton.disabled = selectedFiles.length === 0;
   compressLabel.textContent = selectedFiles.length
-    ? `Optimize ${selectedFiles.length} ${selectedFiles.length === 1 ? 'image' : 'images'}`
-    : 'Add images to start';
+    ? `Run Cut · ${selectedFiles.length} ${selectedFiles.length === 1 ? 'image' : 'images'}`
+    : 'Run Cut';
 
   selectedFiles.forEach((file, index) => {
     const item = document.createElement('li');
@@ -402,6 +487,15 @@ function updateFormatOptions() {
   else if (format === 'webp') formatDescription.textContent = 'Converts every image to lossy WebP output.';
   updateQualityHint();
   updateTargetHint();
+  updateFineTuneSummary();
+}
+
+function updateFineTuneSummary() {
+  const format = outputFormat.value === 'original' ? 'Original' : outputFormat.value.toUpperCase();
+  const dimensions = resizeMode.value === 'original' ? 'Original size'
+    : resizeMode.value === 'custom' ? `${customMax.value || 'Custom'} px`
+      : `${resizeMode.value} px`;
+  fineTuneSummary.textContent = `${qualitySlider.value}% · ${format} · ${dimensions}`;
 }
 
 function updateTargetHint() {
@@ -432,6 +526,7 @@ function markCustomSettings() {
     presetSelect.value = 'custom';
     presetDescription.textContent = 'Custom settings · adjust quality, size, and output format above.';
   }
+  updateFineTuneSummary();
 }
 
 function updateProgress(done, total, currentName = '', action = 'Optimizing') {
@@ -440,6 +535,7 @@ function updateProgress(done, total, currentName = '', action = 'Optimizing') {
   const remaining = done > 0 ? elapsed / done * Math.max(0, total - done) : null;
   $('#progress-title').textContent = done === total && done > 0 ? `${action} complete` : `${action}…`;
   $('#progress-percent').textContent = `${percent}%`;
+  batchProgress.setAttribute('aria-valuenow', String(percent));
   $('#progress-bar').style.width = `${percent}%`;
   $('#progress-detail').textContent = currentName ? `Working on ${currentName}` : `${done} of ${total} images processed`;
   $('#progress-output').textContent = `${done} / ${total} processed · ${completedResults.length} ready`;
@@ -466,6 +562,35 @@ function openPreview(record) {
   compareSlider.value = '50';
   compareView.style.setProperty('--split', '50%');
   previewDialog.showModal();
+}
+
+function showStudioPreview(record) {
+  if (!studioCompare.hidden || record.outcome.error) return;
+  studioOriginalUrl = URL.createObjectURL(record.file);
+  studioPreviewOriginal.src = studioOriginalUrl;
+  studioPreviewOriginal.alt = `Original ${record.file.name}`;
+  studioPreviewOutput.src = record.url;
+  studioPreviewOutput.alt = `Optimized ${record.downloadName}`;
+  studioCompareTitle.textContent = record.downloadName;
+  const inputFormat = imageFormat(record.file.name).replace('image/', '').toUpperCase();
+  const outputFormat = record.outcome.mimeType.replace('image/', '').toUpperCase();
+  const dimensions = `${record.outcome.sourceWidth}×${record.outcome.sourceHeight} → ${record.outcome.width}×${record.outcome.height}`;
+  studioCompareMeta.textContent = `${dimensions} px · ${inputFormat} → ${outputFormat} · ${formatBytes(record.file.size)} → ${formatBytes(record.outcome.outputBytes)}`;
+  studioCompareSlider.value = '50';
+  studioCompareView.style.setProperty('--split', '50%');
+  studioCompare.hidden = false;
+}
+
+function updateNetSizeBadge(inputBytes, outputBytes) {
+  const delta = inputBytes - outputBytes;
+  const percent = inputBytes ? Math.round(Math.abs(delta) / inputBytes * 100) : 0;
+  resultSavedSize.classList.toggle('is-saved', delta > 0);
+  resultSavedSize.classList.toggle('is-increase', delta < 0);
+  resultSavedSize.textContent = delta > 0
+    ? `−${percent}% · Saved ${formatBytes(delta)}`
+    : delta < 0
+      ? `+${percent}% · Added ${formatBytes(-delta)}`
+      : '0% · No net change';
 }
 
 function addResultRow(file, outcome, downloadName) {
@@ -496,7 +621,10 @@ function addResultRow(file, outcome, downloadName) {
     const resizeNote = outcome.autoResizedForTarget ? ' · scaled to fit' : '';
     if (saved > 0) {
       const percent = outcome.originalBytes ? (saved / outcome.originalBytes) * 100 : 0;
-      note.textContent = `${formatBytes(outcome.outputBytes)} · saved ${formatBytes(saved)} (${percent.toFixed(1)}%) · ${formatName} · ${dimensions}${resizeNote}${targetNote}`;
+      const badge = document.createElement('span');
+      badge.className = 'reduction-badge';
+      badge.textContent = `−${percent.toFixed(0)}%`;
+      note.append(badge, document.createTextNode(` ${formatBytes(outcome.outputBytes)} · saved ${formatBytes(saved)} · ${formatName} · ${dimensions}${resizeNote}${targetNote}`));
     } else if (outcome.converted) {
       note.textContent = `${formatName} conversion · ${saved < 0 ? `+${formatBytes(-saved)} larger` : 'same size'} · ${dimensions}${resizeNote}${targetNote}`;
     } else {
@@ -516,6 +644,7 @@ function addResultRow(file, outcome, downloadName) {
     const record = { file, outcome, downloadName, url };
     completedResults.push(record);
     resultUrls.push(url);
+    showStudioPreview(record);
 
     const preview = document.createElement('button');
     preview.className = 'preview-trigger';
@@ -615,6 +744,10 @@ async function optimizeSelection({ files: requestedFiles = null, preserveExistin
         outputFormat: targetFormat,
         jpegBackground: jpegBackground.value,
         maxOutputBytes,
+        onProgress: async (stage) => {
+          $('#progress-detail').textContent = `${file.webkitRelativePath || file.name} · ${stage}`;
+          await new Promise((resolve) => setTimeout(resolve, 0));
+        },
       });
       const downloadName = uniqueDownloadName(file.name, usedNames, targetFormat, outcome, index + 1);
       addResultRow(file, outcome, downloadName);
@@ -644,9 +777,8 @@ async function optimizeSelection({ files: requestedFiles = null, preserveExistin
   $('#result-detail').textContent = `${wasCancelled ? `Stopped after the current image; ${unprocessed} queued image${unprocessed === 1 ? '' : 's'} not started. ` : ''}${sizeSummary}${convertedTotal ? ` ${convertedTotal} format${convertedTotal === 1 ? ' was' : 's were'} converted.` : ''}`;
   const outputBytesTotal = completedResults.reduce((sum, result) => sum + result.outcome.outputBytes, 0);
   const inputBytesTotal = completedResults.reduce((sum, result) => sum + result.outcome.originalBytes, 0);
-  const netSaved = inputBytesTotal - outputBytesTotal;
   $('#result-output-size').textContent = formatBytes(outputBytesTotal);
-  $('#result-saved-size').textContent = netSaved >= 0 ? formatBytes(netSaved) : `+${formatBytes(-netSaved)}`;
+  updateNetSizeBadge(inputBytesTotal, outputBytesTotal);
   $('#result-ready-count').textContent = `${completedCount} / ${selectedFiles.length}`;
   resultStats.hidden = completedResults.length === 0;
   resultCard.hidden = false;
@@ -738,9 +870,10 @@ async function removeBackgroundsFromSelection({ files: requestedFiles = null, pr
     try {
       const outcome = await removeBackground(file, {
         threshold: Number(maskThreshold.value) / 100,
-        onProgress: (status) => {
+        onProgress: async (status) => {
           if (!cancelRequested) $('#progress-title').textContent = status.includes('Downloading') ? 'Downloading model…' : 'Removing backgrounds…';
           $('#progress-detail').textContent = status;
+          await new Promise((resolve) => setTimeout(resolve, 0));
         },
       });
       const downloadName = uniqueDownloadName(file.name, usedNames, 'png', outcome, index + 1);
@@ -759,8 +892,7 @@ async function removeBackgroundsFromSelection({ files: requestedFiles = null, pr
   $('#result-title').textContent = `${completedResults.length} transparent PNG${completedResults.length === 1 ? '' : 's'} ready${failedResults.length ? ` · ${failedResults.length} failed` : ''}${wasCancelled ? ' · stopped' : ''}`;
   $('#result-detail').textContent = `${wasCancelled ? `Stopped after the current image; ${pending} queued image${pending === 1 ? '' : 's'} not started. ` : ''}Transparent PNG copies are ready. Your originals are unchanged.`;
   $('#result-output-size').textContent = formatBytes(outputBytes);
-  const savedBytes = inputBytes - outputBytes;
-  $('#result-saved-size').textContent = savedBytes >= 0 ? formatBytes(savedBytes) : `+${formatBytes(-savedBytes)}`;
+  updateNetSizeBadge(inputBytes, outputBytes);
   $('#result-ready-count').textContent = `${completedResults.length} / ${selectedFiles.length}`;
   resultStats.hidden = completedResults.length === 0;
   resultCard.hidden = false;
@@ -978,6 +1110,9 @@ toolTabs.forEach((tab, index) => {
 $('#preview-close').addEventListener('click', () => previewDialog.close());
 compareSlider.addEventListener('input', () => {
   compareView.style.setProperty('--split', `${compareSlider.value}%`);
+});
+studioCompareSlider.addEventListener('input', () => {
+  studioCompareView.style.setProperty('--split', `${studioCompareSlider.value}%`);
 });
 previewDialog.addEventListener('close', releaseOriginalPreview);
 
