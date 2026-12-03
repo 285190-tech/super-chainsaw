@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'super-chainsaw-app-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const SHELL_URL = new URL('./', self.registration.scope).href;
 const MAX_CACHED_RESPONSE_BYTES = 32 * 1024 * 1024;
 const CACHEABLE_DESTINATIONS = new Set(['script', 'style', 'worker', 'font', 'image']);
@@ -77,7 +77,7 @@ self.addEventListener('fetch', (event) => {
       try { cache = await caches.open(CACHE_NAME); } catch { /* Continue with the network. */ }
       const response = await cacheResponse(request, cache);
       if (response) return response;
-      try { return (await cache?.match(SHELL_URL)) || Response.error(); } catch { return Response.error(); }
+      try { return (await cache?.match(request)) || (await cache?.match(SHELL_URL)) || Response.error(); } catch { return Response.error(); }
     })());
     return;
   }
