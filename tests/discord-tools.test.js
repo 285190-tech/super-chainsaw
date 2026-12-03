@@ -41,18 +41,20 @@ test('Discord APNG optimization keeps two frames, delays, and tiny-file chunks i
 });
 
 test('Discord workbench exposes all eight tools and stays a separate local route', async () => {
-  const [page, mainPage, config, script, styles] = await Promise.all([
+  const [page, mainPage, config, script, styles, homeStyles] = await Promise.all([
     readFile(new URL('../discord/index.html', import.meta.url), 'utf8'),
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
     readFile(new URL('../vite.config.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/discord.js', import.meta.url), 'utf8'),
     readFile(new URL('../src/discord.css', import.meta.url), 'utf8'),
+    readFile(new URL('../src/polish.css', import.meta.url), 'utf8'),
   ]);
   for (const id of ['upload', 'avatar', 'emoji', 'banner', 'sticker', 'animation', 'sheet', 'video']) {
     assert.match(page, new RegExp(`id="tool-${id}"`));
     assert.match(page, new RegExp(`id="panel-${id}"`));
   }
-  assert.match(mainPage, /href="\.\/discord\/"/);
+  assert.match(mainPage, /<header[\s\S]*?class="discord-nav-link" href="\.\/discord\/"[\s\S]*?<\/header>/);
+  assert.match(homeStyles, /\.discord-nav-link\s*\{[^}]*background:/);
   assert.match(config, /discord\/index\.html/);
   assert.match(page, /your images never leave your device/i);
   assert.match(script, /encodeGifFrames/);
