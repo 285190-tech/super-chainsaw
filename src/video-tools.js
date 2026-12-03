@@ -94,6 +94,41 @@ export function getVideoEffectRect(effect, baseRect, frameWidth, frameHeight, ti
   };
 }
 
+export function resolveVideoTrim(duration, startSeconds = 0, endSeconds = null, repeats = 1, durationLimit = 180) {
+  if (!Number.isFinite(duration) || duration <= 0) throw new RangeError('The video duration is invalid.');
+  const start = Number(startSeconds);
+  const end = endSeconds === null || endSeconds === '' ? duration : Number(endSeconds);
+  const repeatCount = Number(repeats);
+  if (!Number.isFinite(start) || start < 0 || start >= duration) throw new RangeError('Trim start must be inside the video.');
+  if (!Number.isFinite(end) || end <= start || end > duration) throw new RangeError('Trim end must be after trim start and no later than the video end.');
+  if (!Number.isInteger(repeatCount) || repeatCount < 1 || repeatCount > 8) throw new RangeError('Repeat count must be from 1 to 8.');
+  const segmentDuration = end - start;
+  const outputDuration = segmentDuration * repeatCount;
+  if (outputDuration > durationLimit) throw new RangeError(`Trim and repeats make a ${outputDuration.toFixed(1)} second export, above the ${durationLimit} second safety limit.`);
+  return { start, end, repeatCount, segmentDuration, outputDuration };
+}
+
+export function getVideoKeyframeRect(baseRect, frameWidth, frameHeight, progress, {
+  startScale = 100, endScale = 100, startX = 0, endX = 0, startY = 0, endY = 0, easing = 'linear',
+} = {}) {
+  const raw = Math.max(0, Math.min(1, Number(progress) || 0));
+  const amount = easing === 'ease-in' ? raw * raw
+    : easing === 'ease-out' ? 1 - (1 - raw) ** 2
+      : easing === 'ease-in-out' ? raw < 0.5 ? 2 * raw * raw : 1 - ((-2 * raw + 2) ** 2) / 2
+        : raw;
+  const mix = (from, to) => Number(from) + (Number(to) - Number(from)) * amount;
+  const scale = mix(startScale, endScale) / 100;
+  const dw = baseRect.dw * scale;
+  const dh = baseRect.dh * scale;
+  return {
+    ...baseRect,
+    dx: (frameWidth - dw) / 2 + (mix(startX, endX) / 100) * frameWidth,
+    dy: (frameHeight - dh) / 2 + (mix(startY, endY) / 100) * frameHeight,
+    dw,
+    dh,
+  };
+}
+
 export function chooseWebmMimeType(isTypeSupported = () => false) {
   return ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
     .find((mimeType) => isTypeSupported(mimeType)) || '';

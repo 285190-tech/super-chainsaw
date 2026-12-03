@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseWebmMimeType, getVideoCropRect, getVideoEffectRect, getVideoOutputDimensions, isWebmFile } from '../src/video-tools.js';
+import { chooseWebmMimeType, getVideoCropRect, getVideoEffectRect, getVideoKeyframeRect, getVideoOutputDimensions, isWebmFile, resolveVideoTrim } from '../src/video-tools.js';
 
 test('recognizes WebM files by extension or declared MIME type', () => {
   assert.equal(isWebmFile({ name: 'clip.WEBM', type: '' }), true);
@@ -67,6 +67,25 @@ test('animates video scale, shape, width, and height over a cycle', () => {
   assert.equal(verticalLine.dw, 1);
   assert.equal(verticalLine.dh, 360);
   assert.equal(verticalLine.dx, 319);
+});
+
+test('validates trim ranges and repeated export duration', () => {
+  assert.deepEqual(resolveVideoTrim(20, 2, 5, 3, 12), {
+    start: 2, end: 5, repeatCount: 3, segmentDuration: 3, outputDuration: 9,
+  });
+  assert.equal(resolveVideoTrim(20, 0, null, 1, 20).end, 20);
+  assert.throws(() => resolveVideoTrim(20, 5, 4, 1, 10), /Trim end/);
+  assert.throws(() => resolveVideoTrim(20, 2, 10, 3, 12), /safety limit/);
+});
+
+test('interpolates keyframed scale and position with the selected easing', () => {
+  const base = getVideoCropRect(100, 100, 100, 100);
+  const atStart = getVideoKeyframeRect(base, 100, 100, 0, { startScale: 50, endScale: 150, startX: -10, endX: 10 });
+  const atEnd = getVideoKeyframeRect(base, 100, 100, 1, { startScale: 50, endScale: 150, startX: -10, endX: 10 });
+  assert.deepEqual([atStart.dw, atStart.dx], [50, 15]);
+  assert.deepEqual([atEnd.dw, atEnd.dx], [150, -15]);
+  const eased = getVideoKeyframeRect(base, 100, 100, 0.5, { startScale: 50, endScale: 150, easing: 'ease-in' });
+  assert.equal(eased.dw, 75);
 });
 
 test('prefers supported VP9, then VP8, then generic WebM recording', () => {

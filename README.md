@@ -6,7 +6,7 @@ A private, browser-based image compressor and background remover. Images are pro
 
 **100% browser-based: your images never leave your device.** Only the background-removal model is fetched, once, when you choose that tool.
 
-Need Discord-ready assets? Open the separate **[Discord tools workbench](discord/)** for upload budgets, avatars, emoji, banners, stickers, animated GIF/APNG prep, WebM dimension editing and frame effects, and contact sheets. Processing stays in your browser.
+Need Discord-ready assets? Open the separate **[Discord tools workbench](discord/)** for upload budgets, avatars, emoji, banners, stickers, animated GIF/APNG prep, WebM dimension editing, trim/loop, captions, sticker overlays, audio fades, keyframes, visual effects, animated emoji export, live previews, per-file WebM trim overrides, image decoration with drag-to-crop, local settings profiles, per-file batch skip and upload overrides, source-audio preview, compressor-based audio leveling, and contact sheets. Processing stays in your browser.
 
 ## Supported images
 
