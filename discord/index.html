@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f5f1" />
+    <meta name="description" content="Prepare Discord uploads, avatars, emoji, stickers, banners, contact sheets, and animated images in your browser. No image uploads." />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <title>Discord Tools — Super Chainsaw</title>
+  </head>
+  <body class="discord-page">
+    <div class="discord-shell">
+      <header class="discord-topbar">
+        <a class="discord-brand" href="../" aria-label="Super Chainsaw home"><span class="discord-mark" aria-hidden="true">✳</span><span>SUPER<br />CHAINSAW</span></a>
+        <nav aria-label="Main navigation"><a href="../">Image studio</a><span aria-hidden="true">/</span><span>Discord tools</span></nav>
+        <div class="discord-private"><i></i> BROWSER-LOCAL · NO UPLOADS</div>
+      </header>
+
+      <main>
+        <section class="discord-hero">
+          <div>
+            <p class="dc-kicker">SIDE TOOLS · DISCORD</p>
+            <h1>Pack it for<br /><em>the server.</em></h1>
+            <p class="dc-lede">Prep uploads, icons, emoji, stickers, banners, and animations without sending your images anywhere.</p>
+            <a class="dc-back-link" href="../">← Back to image studio</a>
+          </div>
+          <aside class="dc-hero-card" aria-label="Discord tools overview"><span>LOCAL MOTOR</span><strong>8 TOOLS.<br />ONE WORKBENCH.</strong><small>Limits vary by account and server.<br />Choose your own target.</small></aside>
+        </section>
+
+        <section class="dc-workbench" aria-labelledby="bench-title">
+          <div class="dc-section-head"><div><p class="dc-kicker">01 / LOAD YOUR ASSETS</p><h2 id="bench-title">Discord workbench<span>.</span></h2></div><p>Files stay in this tab. Nothing is uploaded.</p></div>
+          <div class="dc-layout">
+            <aside class="dc-queue-panel">
+              <div class="dc-panel-head"><div><span class="dc-kicker">IMAGE QUEUE</span><strong id="queue-count">0 files</strong></div><button id="clear-queue" class="dc-text-button" type="button" disabled>Clear ×</button></div>
+              <label class="dc-drop" id="dc-drop" for="dc-files">
+                <input id="dc-files" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.webm,image/jpeg,image/png,image/webp,image/gif,video/webm" multiple hidden />
+                <span class="dc-drop-icon" aria-hidden="true">＋</span><strong>Drop images here</strong><small>or browse · JPG, PNG, WebP, GIF, WebM</small>
+              </label>
+              <ul class="dc-file-list" id="dc-file-list" aria-label="Selected images"><li class="dc-empty">Your files appear here. Static and animated assets stay local.</li></ul>
+              <p class="dc-local-note"><span>✓</span> Your images never leave your device.</p>
+            </aside>
+
+            <div class="dc-tool-area">
+              <div class="dc-tools-head"><div><p class="dc-kicker">02 / PICK A TOOL</p><p>Eight focused ways to get Discord-ready.</p></div><span class="dc-tool-count">01—08</span></div>
+              <div class="dc-tool-tabs" role="tablist" aria-label="Discord tools">
+                <button class="dc-tool-tab active" id="tool-upload" role="tab" aria-selected="true" aria-controls="panel-upload" type="button">Upload prep</button>
+                <button class="dc-tool-tab" id="tool-avatar" role="tab" aria-selected="false" aria-controls="panel-avatar" type="button">Avatar / icon</button>
+                <button class="dc-tool-tab" id="tool-emoji" role="tab" aria-selected="false" aria-controls="panel-emoji" type="button">Emoji batch</button>
+                <button class="dc-tool-tab" id="tool-banner" role="tab" aria-selected="false" aria-controls="panel-banner" type="button">Banners</button>
+                <button class="dc-tool-tab" id="tool-sticker" role="tab" aria-selected="false" aria-controls="panel-sticker" type="button">Sticker pack</button>
+                <button class="dc-tool-tab" id="tool-animation" role="tab" aria-selected="false" aria-controls="panel-animation" type="button">GIF / APNG</button>
+                <button class="dc-tool-tab" id="tool-sheet" role="tab" aria-selected="false" aria-controls="panel-sheet" type="button">Emoji sheet</button>
+                <button class="dc-tool-tab" id="tool-video" role="tab" aria-selected="false" aria-controls="panel-video" type="button">WebM video</button>
+              </div>
+
+              <section class="dc-tool-panel" id="panel-upload" role="tabpanel" aria-labelledby="tool-upload">
+                <p class="dc-kicker">01 / UPLOAD BUDGET</p><h3>Compress to your target.</h3><p class="dc-copy">Discord upload limits can vary. Set a target that fits your account or server; the app will try to meet it while keeping the original safe.</p>
+                <div class="dc-controls">
+                  <label>Target size<select id="upload-target"><option value="10240">10 MiB · compact</option><option value="19456" selected>19 MiB · safety margin</option><option value="25600">25 MiB</option><option value="51200">50 MiB</option><option value="custom">Custom target…</option></select></label>
+                  <label id="custom-target-wrap" hidden>Custom target (MiB)<input id="custom-target" type="number" min="0.1" max="500" step="0.1" value="19" /></label>
+                  <label>Format<select id="upload-format"><option value="webp">WebP · compact</option><option value="original">Keep original</option><option value="jpeg">JPEG</option><option value="avif">AVIF · check support</option></select></label>
+                  <label id="upload-jpeg-wrap" hidden>JPEG matte<input id="upload-jpeg-background" type="color" value="#ffffff" /></label>
+                  <label>Quality <output id="upload-quality-value">82%</output><input id="upload-quality" type="range" min="35" max="95" value="82" /></label>
+                  <label>Long edge<select id="upload-dimension"><option value="original">Keep dimensions</option><option value="2560">2,560 px</option><option value="1920">1,920 px</option><option value="1280">1,280 px</option><option value="1080">1,080 px</option></select></label>
+                </div>
+                <div class="dc-tool-foot"><span>Max size is a target, not a platform guarantee.</span><button class="dc-run" type="button" data-run="upload" disabled>PREP UPLOAD <b>↗</b></button></div>
+              </section>
+
+              <section class="dc-tool-panel" id="panel-avatar" role="tabpanel" aria-labelledby="tool-avatar" hidden>
+                <p class="dc-kicker">02 / PROFILE ART</p><h3>Frame an avatar or server icon.</h3><p class="dc-copy">Set the crop and inspect it inside a circular mask before export. Discord applies its own rounding to the uploaded square image.</p>
+                <div class="dc-controls">
+                  <label>Output<select id="avatar-size"><option value="512">512 × 512 px</option><option value="256">256 × 256 px</option><option value="128">128 × 128 px</option></select></label>
+                  <label>Zoom <output id="avatar-zoom-value">1.0×</output><input id="avatar-zoom" type="range" min="1" max="3" step="0.05" value="1" /></label>
+                  <label class="dc-check"><input id="avatar-jpeg" type="checkbox" /> Export JPEG with a solid background</label>
+                  <label id="avatar-bg-wrap" hidden>Background color<input id="avatar-bg" type="color" value="#202923" /></label>
+                </div>
+                <div class="dc-preview-row"><div class="dc-avatar-preview" id="avatar-preview"><img id="avatar-image" alt="Circular avatar crop preview" hidden /><span>PREVIEW</span></div><p>Single selected image · square PNG by default · circular crop preview</p></div>
+                <div class="dc-tool-foot"><span>Choose one image from the queue.</span><button class="dc-run" type="button" data-run="avatar" disabled>MAKE ICON <b>↗</b></button></div>
+              </section>
+
+              <section class="dc-tool-panel" id="panel-emoji" role="tabpanel" aria-labelledby="tool-emoji" hidden>
+                <p class="dc-kicker">03 / EMOJI PREP</p><h3>Make a consistent emoji batch.</h3><p class="dc-copy">Create transparent square PNGs at a common size. Images are fit inside the canvas rather than cropped; animation belongs in the GIF / APNG tool.</p>
+                <div class="dc-controls">
+                  <label>Emoji canvas<select id="emoji-size"><option value="128">128 × 128 px</option><option value="64">64 × 64 px</option><option value="256">256 × 256 px</option></select></label>
+                  <label>Fit<select id="emoji-fit"><option value="contain">Fit inside · keep all pixels</option><option value="cover">Fill square · crop edges</option></select></label>
+                  <label>Max PNG size (KB)<input id="emoji-budget" type="number" min="16" max="2048" value="256" /></label>
+                </div>
+                <div class="dc-tool-foot"><span>Processes every selected static image.</span><button class="dc-run" type="button" data-run="emoji" disabled>MAKE EMOJI <b>↗</b></button></div>
+              </section>
+
+              <section class="dc-tool-panel" id="panel-banner" role="tabpanel" aria-labelledby="tool-banner" hidden>
+                <p class="dc-kicker">04 / BANNERS</p><h3>Crop server and profile art.</h3><p class="dc-copy">Pick a canvas, check the crop, and keep the composition in the marked safe area. Dimensions are editable starting points, not hard platform rules.</p>
+                <div class="dc-controls">
+                  <label>Canvas<select id="banner-preset"><option value="960x540">Server banner · 960 × 540</option><option value="680x240">Profile banner · 680 × 240</option><option value="1920x1080">Invite splash · 1920 × 1080</option><option value="custom">Custom ratio…</option></select></label>
+                  <label id="banner-width-wrap" hidden>Width<input id="banner-width" type="number" min="128" max="4096" value="1200" /></label>
+                  <label id="banner-height-wrap" hidden>Height<input id="banner-height" type="number" min="128" max="4096" value="400" /></label>
+                  <label>Quality <output id="banner-quality-value">88%</output><input id="banner-quality" type="range" min="40" max="95" value="88" /></label>
+                </div>
+                <div class="dc-banner-sample" aria-label="Banner crop safe area preview"><img id="banner-preview-image" alt="Selected image cropped to the banner canvas" hidden /><span>KEEP IMPORTANT ART INSIDE THIS AREA</span></div>
+                <div class="dc-tool-foot"><span>Central crop · exports WebP.</span><button class="dc-run" type="button" data-run="banner" disabled>PREP BANNER <b>↗</b></button></div>
+              </section>
+
+              <section class="dc-tool-panel" id="panel-sticker" role="tabpanel" aria-labelledby="tool-sticker" hidden>
+                <p class="dc-kicker">05 / STATIC STICKERS</p><h3>Build a tidy sticker pack.</h3><p class="dc-copy">Fit each static image on a transparent square PNG canvas. Review sizes after export; Discord’s requirements and limits may change.</p>
+                <div class="dc-controls">
+                  <label>Sticker canvas<select id="sticker-size"><option value="320">320 × 320 px</option><option value="512">512 × 512 px</option></select></label>
+                  <label>Max PNG size (KB)<input id="sticker-budget" type="number" min="32" max="2048" value="500" /></label>
+                  <label>PNG color detail<select id="sticker-colors"><option value="256">High · 256 colors</option><option value="128">Balanced · 128 colors</option><option value="64">Compact · 64 colors</option><option value="32">Smallest · 32 colors</option></select></label>
+                </div>
+                <div class="dc-tool-foot"><span>Use GIF / APNG for animated sticker sources.</span><button class="dc-run" type="button" data-run="sticker" disabled>BUILD STICKERS <b>↗</b></button></div>
+              </section>
+
+              <section class="dc-tool-panel" id="panel-animation" role="tabpanel" aria-labelledby="tool-animation" hidden>
+                <p class="dc-kicker">06 / FRAME-PRESERVING</p><h3>Trim GIF and APNG animations.</h3><p class="dc-copy">Re-encode frames locally, preserving timing and transparency where possible. GIF uses a reduced palette; APNG uses PNG quantization.</p>
+                <div class="dc-controls">
+                  <label>Max long edge<select id="animation-size"><option value="480">480 px · compact</option><option value="720">720 px</option><option value="960">960 px</option><option value="original">Keep dimensions</option></select></label>
+                  <label>Color detail<select id="animation-colors"><option value="256">High · 256 colors</option><option value="128">Balanced · 128 colors</option><option value="64">Compact · 64 colors</option></select></label>
+                  <label>Frame cap<input id="animation-frames" type="number" min="2" max="200" value="100" /></label>
+                </div>
+                <div class="dc-tool-foot"><span>GIF and APNG supported. Animated WebP is left untouched.</span><button class="dc-run" type="button" data-run="animation" disabled>TRIM ANIMATION <b>↗</b></button></div>
+              </section>
+
+              <section class="dc-tool-panel" id="panel-sheet" role="tabpanel" aria-labelledby="tool-sheet" hidden>
+                <p class="dc-kicker">07 / CONTACT SHEET</p><h3>Preview the whole emoji set.</h3><p class="dc-copy">Make one labeled, dark-background contact sheet from the queued images. It’s a review image—not an upload-ready emoji pack.</p>
+                <div class="dc-controls">
+                  <label>Columns<select id="sheet-columns"><option value="4">4 columns</option><option value="5">5 columns</option><option value="6">6 columns</option></select></label>
+                  <label>Tile size<select id="sheet-tile"><option value="128">128 px tiles</option><option value="192">192 px tiles</option><option value="256">256 px tiles</option></select></label>
+                  <label>Background<input id="sheet-bg" type="color" value="#26372c" /></label>
+                </div>
+                <div class="dc-tool-foot"><span>Static images only · PNG output.</span><button class="dc-run" type="button" data-run="sheet" disabled>MAKE CONTACT SHEET <b>↗</b></button></div>
+              </section>
+
+              <section class="dc-tool-panel" id="panel-video" role="tabpanel" aria-labelledby="tool-video" hidden>
+                <p class="dc-kicker">08 / WEBM VIDEO DIMENSIONS</p><h3>Resize a WebM for the feed.</h3><p class="dc-copy">Re-encode a local WebM with new dimensions or playful frame effects. Aspect-locked width and height set a bounding box; unlock for an exact frame. Animate the picture’s size and shape; “Pinch to a pixel” collapses it to a one-pixel dot inside the standard video frame. Re-encoding runs in real time in your browser, so keep this tab open.</p>
+                <div class="dc-controls">
+                  <label>Output width (px)<input id="video-width" type="number" min="16" max="3840" step="2" value="1280" /></label>
+                  <label>Output height (px)<input id="video-height" type="number" min="16" max="2160" step="2" value="720" /></label>
+                  <label class="dc-check"><input id="video-keep-aspect" type="checkbox" checked /> Keep source aspect ratio</label>
+                  <label>Fit in frame<select id="video-fit"><option value="contain">Fit · add letterbox</option><option value="cover">Fill · crop edges</option></select></label>
+                  <label>Picture effect<select id="video-effect"><option value="none">Clean resize</option><option value="bounce">Bounce in frame</option><option value="pulse">Pulse · grow and shrink</option><option value="stretch">Squash + stretch</option><option value="accordion">Accordion · squeeze width</option><option value="accordion-height">Vertical accordion · flatten</option><option value="pinch">Pinch to a 1 px dot</option><option value="wobble">Wobble the aspect ratio</option><option value="collapse-height">Collapse height · down to 1 px</option><option value="stripe">Squash to a 1 px line</option><option value="vertical-stripe">Squash to a 1 px vertical line</option><option value="band">Squash to a 16 px band</option></select></label>
+                  <label id="video-motion-speed-wrap" hidden>Animation speed<select id="video-motion-speed"><option value="0.5">Slow · 0.5 cycles / sec</option><option value="1" selected>Steady · 1 cycle / sec</option><option value="2">Fast · 2 cycles / sec</option></select></label>
+                  <label>Letterbox / frame color<input id="video-background" type="color" value="#111111" /></label>
+                  <label>Output frame rate<select id="video-fps"><option value="30">30 fps · smooth</option><option value="24">24 fps · balanced</option><option value="15">15 fps · compact</option></select></label>
+                  <label>Video bitrate<select id="video-bitrate"><option value="2500000">2.5 Mbps · balanced</option><option value="1000000">1 Mbps · compact</option><option value="5000000">5 Mbps · detail</option></select></label>
+                  <label class="dc-check"><input id="video-audio" type="checkbox" checked /> Keep audio when available (playback stays muted)</label>
+                  <label>Safety limit · duration (seconds)<input id="video-duration-limit" type="number" min="1" max="600" value="180" /></label>
+                </div>
+                <div class="dc-tool-foot"><span>WebM only · export is newly encoded WebM; original stays untouched.</span><button class="dc-run" type="button" data-run="video" disabled>RESIZE VIDEO <b>↗</b></button></div>
+              </section>
+              <div class="dc-status" id="dc-status" role="status" aria-live="polite">Choose images or a WebM to begin. Processing happens in your browser.</div>
+              <section class="dc-results" id="dc-results" hidden aria-label="Prepared Discord images">
+                <div class="dc-results-head"><div><p class="dc-kicker">03 / OUTPUTS</p><h3 id="dc-results-title">Your cut is ready.</h3></div><button class="dc-zip" id="dc-download-zip" type="button" disabled>DOWNLOAD PACK .ZIP ↓</button></div>
+                <div class="dc-result-list" id="dc-result-list"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="dc-footer"><span>SUPER CHAINSAW <b>✳</b> LOCAL IMAGE TOOLS</span><span>NO UPLOADS · GPL-3.0</span></footer>
+    </div>
+    <script type="module" src="../src/discord.js"></script>
+  </body>
+</html>
