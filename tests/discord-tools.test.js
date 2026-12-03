@@ -40,7 +40,7 @@ test('Discord APNG optimization keeps two frames, delays, and tiny-file chunks i
   assert.equal(decoded.height, 4);
 });
 
-test('Discord workbench exposes all eight tools and stays a separate local route', async () => {
+test('Discord workbench exposes all ten tools and stays a separate local route', async () => {
   const [page, mainPage, config, script, styles, homeStyles] = await Promise.all([
     readFile(new URL('../discord/index.html', import.meta.url), 'utf8'),
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
@@ -49,7 +49,7 @@ test('Discord workbench exposes all eight tools and stays a separate local route
     readFile(new URL('../src/discord.css', import.meta.url), 'utf8'),
     readFile(new URL('../src/polish.css', import.meta.url), 'utf8'),
   ]);
-  for (const id of ['upload', 'avatar', 'emoji', 'banner', 'sticker', 'animation', 'sheet', 'video']) {
+  for (const id of ['upload', 'avatar', 'emoji', 'banner', 'sticker', 'animation', 'sheet', 'video', 'animation-export', 'image-decor']) {
     assert.match(page, new RegExp(`id="tool-${id}"`));
     assert.match(page, new RegExp(`id="panel-${id}"`));
   }
@@ -70,6 +70,27 @@ test('Discord workbench exposes all eight tools and stays a separate local route
   assert.match(page, /Pinch to a 1 px dot/);
   assert.match(page, /Wobble the aspect ratio/);
   assert.match(page, /Squash to a 1 px vertical line/);
+  assert.match(page, /Trim start \(seconds\)/);
+  assert.match(page, /Repeat trimmed segment/);
+  assert.match(page, /Caption overlay/);
+  assert.match(page, /Sticker \/ watermark image/);
+  assert.match(page, /Two-keyframe animator/);
+  assert.match(page, /Audio fade-in/);
+  assert.match(page, /Preserve transparent WebM pixels/);
+  assert.match(script, /runAnimatedEmoji/);
+  assert.match(script, /waitForVideoSegment/);
+  assert.match(page, /LIVE WEBM PREVIEW/);
+  assert.match(page, /Batch trim overrides/);
+  assert.match(page, /Border width \(px\)/);
+  assert.match(page, /Text overlay/);
+  assert.match(page, /Local profiles/);
+  assert.match(page, /Batch routing/);
+  assert.match(page, /Horizontal framing/);
+  assert.match(page, /Automatic leveler/);
+  assert.match(page, /Source audio preview/);
+  assert.match(script, /updateVideoPreviewSource/);
+  assert.match(script, /runImageDecor/);
+  assert.match(script, /videoOverrides/);
   assert.match(script, /new MediaRecorder/);
   assert.match(script, /getVideoOutputDimensions/);
   assert.doesNotMatch(`${page}\n${script}\n${styles}`, /https?:\/\//);

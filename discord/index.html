@@ -25,7 +25,7 @@
             <p class="dc-lede">Prep uploads, icons, emoji, stickers, banners, and animations without sending your images anywhere.</p>
             <a class="dc-back-link" href="../">← Back to image studio</a>
           </div>
-          <aside class="dc-hero-card" aria-label="Discord tools overview"><span>LOCAL MOTOR</span><strong>8 TOOLS.<br />ONE WORKBENCH.</strong><small>Limits vary by account and server.<br />Choose your own target.</small></aside>
+          <aside class="dc-hero-card" aria-label="Discord tools overview"><span>LOCAL MOTOR</span><strong>10 TOOLS.<br />ONE WORKBENCH.</strong><small>Limits vary by account and server.<br />Choose your own target.</small></aside>
         </section>
 
         <section class="dc-workbench" aria-labelledby="bench-title">
@@ -42,7 +42,21 @@
             </aside>
 
             <div class="dc-tool-area">
-              <div class="dc-tools-head"><div><p class="dc-kicker">02 / PICK A TOOL</p><p>Eight focused ways to get Discord-ready.</p></div><span class="dc-tool-count">01—08</span></div>
+              <div class="dc-tools-head"><div><p class="dc-kicker">02 / PICK A TOOL</p><p>Ten focused ways to get Discord-ready.</p></div><span class="dc-tool-count">01—10</span></div>
+              <details class="dc-profile-manager">
+                <summary>Local profiles · save / load settings on this device</summary>
+                <div class="dc-profile-controls">
+                  <label>Profile name<input id="profile-name" type="text" maxlength="48" placeholder="e.g. Stream clips" /></label>
+                  <label>Saved profiles<select id="profile-select"><option value="">Choose a profile</option></select></label>
+                  <button id="profile-save" type="button">Save current</button><button id="profile-load" type="button">Load</button><button id="profile-delete" type="button">Delete</button><button id="profile-export" type="button">Export JSON</button>
+                  <button id="profile-import-button" type="button">Import JSON</button><input id="profile-import-file" type="file" accept="application/json,.json" hidden />
+                </div><p class="dc-copy">Profiles are stored in this browser only. File selections and source media are never saved.</p>
+              </details>
+              <details class="dc-profile-manager dc-batch-settings">
+                <summary>Batch routing controls · include / skip files and set per-image upload outputs</summary>
+                <p class="dc-copy">Unchecked items are skipped by tool runs. Upload prep can override format and size for individual images; WebM trim overrides stay in the video panel.</p>
+                <div class="dc-file-batch-options" id="dc-file-batch-options"><p class="dc-copy">Add files to set batch options.</p></div>
+              </details>
               <div class="dc-tool-tabs" role="tablist" aria-label="Discord tools">
                 <button class="dc-tool-tab active" id="tool-upload" role="tab" aria-selected="true" aria-controls="panel-upload" type="button">Upload prep</button>
                 <button class="dc-tool-tab" id="tool-avatar" role="tab" aria-selected="false" aria-controls="panel-avatar" type="button">Avatar / icon</button>
@@ -52,6 +66,8 @@
                 <button class="dc-tool-tab" id="tool-animation" role="tab" aria-selected="false" aria-controls="panel-animation" type="button">GIF / APNG</button>
                 <button class="dc-tool-tab" id="tool-sheet" role="tab" aria-selected="false" aria-controls="panel-sheet" type="button">Emoji sheet</button>
                 <button class="dc-tool-tab" id="tool-video" role="tab" aria-selected="false" aria-controls="panel-video" type="button">WebM video</button>
+                <button class="dc-tool-tab" id="tool-animation-export" role="tab" aria-selected="false" aria-controls="panel-animation-export" type="button">Animated emoji</button>
+                <button class="dc-tool-tab" id="tool-image-decor" role="tab" aria-selected="false" aria-controls="panel-image-decor" type="button">Image decor</button>
               </div>
 
               <section class="dc-tool-panel" id="panel-upload" role="tabpanel" aria-labelledby="tool-upload">
@@ -72,6 +88,8 @@
                 <div class="dc-controls">
                   <label>Output<select id="avatar-size"><option value="512">512 × 512 px</option><option value="256">256 × 256 px</option><option value="128">128 × 128 px</option></select></label>
                   <label>Zoom <output id="avatar-zoom-value">1.0×</output><input id="avatar-zoom" type="range" min="1" max="3" step="0.05" value="1" /></label>
+                  <label>Horizontal framing <output id="avatar-pan-x-value">0%</output><input id="avatar-pan-x" type="range" min="-100" max="100" value="0" /></label>
+                  <label>Vertical framing <output id="avatar-pan-y-value">0%</output><input id="avatar-pan-y" type="range" min="-100" max="100" value="0" /></label>
                   <label class="dc-check"><input id="avatar-jpeg" type="checkbox" /> Export JPEG with a solid background</label>
                   <label id="avatar-bg-wrap" hidden>Background color<input id="avatar-bg" type="color" value="#202923" /></label>
                 </div>
@@ -96,6 +114,8 @@
                   <label id="banner-width-wrap" hidden>Width<input id="banner-width" type="number" min="128" max="4096" value="1200" /></label>
                   <label id="banner-height-wrap" hidden>Height<input id="banner-height" type="number" min="128" max="4096" value="400" /></label>
                   <label>Quality <output id="banner-quality-value">88%</output><input id="banner-quality" type="range" min="40" max="95" value="88" /></label>
+                  <label>Horizontal framing <output id="banner-pan-x-value">0%</output><input id="banner-pan-x" type="range" min="-100" max="100" value="0" /></label>
+                  <label>Vertical framing <output id="banner-pan-y-value">0%</output><input id="banner-pan-y" type="range" min="-100" max="100" value="0" /></label>
                 </div>
                 <div class="dc-banner-sample" aria-label="Banner crop safe area preview"><img id="banner-preview-image" alt="Selected image cropped to the banner canvas" hidden /><span>KEEP IMPORTANT ART INSIDE THIS AREA</span></div>
                 <div class="dc-tool-foot"><span>Central crop · exports WebP.</span><button class="dc-run" type="button" data-run="banner" disabled>PREP BANNER <b>↗</b></button></div>
@@ -143,10 +163,85 @@
                   <label>Letterbox / frame color<input id="video-background" type="color" value="#111111" /></label>
                   <label>Output frame rate<select id="video-fps"><option value="30">30 fps · smooth</option><option value="24">24 fps · balanced</option><option value="15">15 fps · compact</option></select></label>
                   <label>Video bitrate<select id="video-bitrate"><option value="2500000">2.5 Mbps · balanced</option><option value="1000000">1 Mbps · compact</option><option value="5000000">5 Mbps · detail</option></select></label>
-                  <label class="dc-check"><input id="video-audio" type="checkbox" checked /> Keep audio when available (playback stays muted)</label>
+                  <label>Trim start (seconds)<input id="video-trim-start" type="number" min="0" step="0.01" value="0" /></label>
+                  <label>Trim end (seconds)<input id="video-trim-end" type="number" min="0" step="0.01" placeholder="End of clip" /></label>
+                  <label>Repeat trimmed segment<select id="video-repeat"><option value="1">Once</option><option value="2">Twice</option><option value="3">3 loops</option><option value="5">5 loops</option><option value="8">8 loops</option></select></label>
+                  <label>Visual finish<select id="video-filter"><option value="none">Original color</option><option value="grayscale">Black &amp; white</option><option value="sepia">Warm sepia</option><option value="invert">Invert colors</option><option value="blur">Soft blur</option></select></label>
+                  <label class="dc-check"><input id="video-mirror" type="checkbox" /> Mirror video horizontally</label>
+                  <label class="dc-check"><input id="video-pixelate" type="checkbox" /> Pixelate the finished frame</label>
+                  <details class="dc-keyframe-settings"><summary>Two-keyframe animator · size and position</summary>
+                    <div class="dc-controls dc-keyframe-grid">
+                      <label class="dc-check"><input id="keyframes-enabled" type="checkbox" /> Animate between start and end values</label>
+                      <label>Start scale (%)<input id="keyframe-start-scale" type="number" min="5" max="300" value="100" /></label>
+                      <label>End scale (%)<input id="keyframe-end-scale" type="number" min="5" max="300" value="100" /></label>
+                      <label>Start X (%)<input id="keyframe-start-x" type="number" min="-100" max="100" value="0" /></label>
+                      <label>End X (%)<input id="keyframe-end-x" type="number" min="-100" max="100" value="0" /></label>
+                      <label>Start Y (%)<input id="keyframe-start-y" type="number" min="-100" max="100" value="0" /></label>
+                      <label>End Y (%)<input id="keyframe-end-y" type="number" min="-100" max="100" value="0" /></label>
+                      <label>Easing<select id="keyframe-easing"><option value="linear">Linear</option><option value="ease-in">Ease in</option><option value="ease-out">Ease out</option><option value="ease-in-out">Ease in / out</option></select></label>
+                    </div>
+                  </details>
+                  <label>Caption overlay<textarea id="video-caption" rows="2" maxlength="160" placeholder="Type a caption · use new lines for multiple rows"></textarea></label>
+                  <label>Caption color<input id="video-caption-color" type="color" value="#ffffff" /></label>
+                  <label>Caption size (px)<input id="video-caption-size" type="number" min="12" max="96" value="28" /></label>
+                  <label>Caption position<select id="video-caption-position"><option value="bottom">Bottom center</option><option value="top">Top center</option><option value="center">Center</option></select></label>
+                  <label>Caption appears from (sec)<input id="video-caption-start" type="number" min="0" step="0.1" value="0" /></label>
+                  <label>Caption disappears at (sec)<input id="video-caption-end" type="number" min="0" step="0.1" placeholder="End of output" /></label>
+                  <label>Sticker / watermark image<input id="video-overlay-image" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" /></label>
+                  <label>Sticker size (% width)<input id="video-overlay-size" type="number" min="5" max="70" value="22" /></label>
+                  <label>Sticker placement<select id="video-overlay-position"><option value="bottom-right">Bottom right</option><option value="top-right">Top right</option><option value="bottom-left">Bottom left</option><option value="top-left">Top left</option><option value="center">Center</option></select></label>
+                  <label class="dc-check"><input id="video-audio" type="checkbox" checked /> Include audio when available</label>
+                  <label class="dc-check"><input id="video-mute" type="checkbox" /> Mute output</label>
+                  <label>Audio level <output id="video-volume-value">100%</output><input id="video-volume" type="range" min="0" max="100" value="100" /></label>
+                  <label>Audio fade-in (sec)<input id="video-fade-in" type="number" min="0" max="10" step="0.1" value="0" /></label>
+                  <label>Audio fade-out (sec)<input id="video-fade-out" type="number" min="0" max="10" step="0.1" value="0" /></label>
+                  <label>Audio treatment<select id="video-audio-mode"><option value="normal">Original dynamics</option><option value="level">Automatic leveler · compressor</option><option value="duck">Reduced source level · 35%</option></select></label>
                   <label>Safety limit · duration (seconds)<input id="video-duration-limit" type="number" min="1" max="600" value="180" /></label>
                 </div>
+                <details class="dc-keyframe-settings dc-batch-settings"><summary>Batch trim overrides · optional per WebM</summary><p class="dc-copy">The settings above apply to every queued WebM. Enter a start or end below only for files that need their own trim.</p><div class="dc-batch-overrides" id="video-batch-overrides"><p class="dc-copy">Add WebM files to see per-file trim fields.</p></div></details>
+                <div class="dc-live-preview">
+                  <div class="dc-preview-heading"><span class="dc-kicker">LIVE WEBM PREVIEW</span><button class="dc-text-button" id="video-preview-toggle" type="button" disabled>Play preview</button></div>
+                  <canvas id="video-preview-canvas" width="480" height="270" aria-label="Live preview of current WebM settings"></canvas>
+                  <video id="video-preview-source" muted playsinline hidden></video>
+                  <label class="dc-audio-preview">Source audio preview <audio id="video-audio-preview" controls preload="metadata"></audio></label>
+                  <p id="video-preview-note" class="dc-copy">Select a queued WebM to preview your crop, effects, caption, and sticker. This preview is local and does not export.</p>
+                </div>
                 <div class="dc-tool-foot"><span>WebM only · export is newly encoded WebM; original stays untouched.</span><button class="dc-run" type="button" data-run="video" disabled>RESIZE VIDEO <b>↗</b></button></div>
+              </section>
+              <section class="dc-tool-panel" id="panel-animation-export" role="tabpanel" aria-labelledby="tool-animation-export" hidden>
+                <p class="dc-kicker">09 / ANIMATED EMOJI EXPORT</p><h3>Turn a WebM moment into an emoji.</h3><p class="dc-copy">Sample a short WebM clip into an animated GIF or APNG at emoji-sized dimensions. This encoder-only export is silent; it does not alter the source video.</p>
+                <div class="dc-controls">
+                  <label>Animated format<select id="emoji-animation-format"><option value="gif">GIF · widely supported</option><option value="apng">APNG · supports alpha</option></select></label>
+                  <label>Canvas size<select id="emoji-animation-size"><option value="128">128 × 128 px</option><option value="256">256 × 256 px</option></select></label>
+                  <label>Clip start (seconds)<input id="emoji-animation-start" type="number" min="0" step="0.01" value="0" /></label>
+                  <label>Clip length (seconds)<input id="emoji-animation-length" type="number" min="0.1" max="6" step="0.1" value="2" /></label>
+                  <label>Frames per second<select id="emoji-animation-fps"><option value="8">8 fps · small</option><option value="12">12 fps · balanced</option><option value="15">15 fps · smooth</option></select></label>
+                  <label>GIF colors<select id="emoji-animation-colors"><option value="128">128 · balanced</option><option value="64">64 · compact</option><option value="32">32 · smallest</option><option value="256">256 · detail</option></select></label>
+                  <label>Fit<select id="emoji-animation-fit"><option value="contain">Fit · keep all frame</option><option value="cover">Fill · crop edges</option></select></label>
+                  <label>Background<input id="emoji-animation-background" type="color" value="#26372c" /></label>
+                  <label class="dc-check"><input id="emoji-animation-transparent" type="checkbox" /> Preserve transparent WebM pixels (APNG only)</label>
+                </div>
+                <div class="dc-tool-foot"><span>WebM only · up to 6 seconds and 90 sampled frames · no audio.</span><button class="dc-run" type="button" data-run="animated-emoji" disabled>EXPORT ANIMATED EMOJI <b>↗</b></button></div>
+              </section>
+              <section class="dc-tool-panel" id="panel-image-decor" role="tabpanel" aria-labelledby="tool-image-decor" hidden>
+                <p class="dc-kicker">10 / IMAGE DECOR STUDIO</p><h3>Finish a batch of Discord-ready images.</h3><p class="dc-copy">Fit or crop into a square, set transparent or solid backing, and optionally add a clean border and text label. The live preview uses your currently selected image.</p>
+                <div class="dc-controls">
+                  <label>Canvas size<select id="decor-size"><option value="128">128 × 128 px · emoji</option><option value="256">256 × 256 px</option><option value="512">512 × 512 px · icon</option></select></label>
+                  <label>Image fit<select id="decor-fit"><option value="contain">Fit · keep all pixels</option><option value="cover">Fill · crop edges</option></select></label>
+                  <label>Zoom <output id="decor-zoom-value">1.00×</output><input id="decor-zoom" type="range" min="1" max="3" step="0.01" value="1" /></label>
+                  <label>Horizontal framing <output id="decor-pan-x-value">0%</output><input id="decor-pan-x" type="range" min="-100" max="100" value="0" /></label>
+                  <label>Vertical framing <output id="decor-pan-y-value">0%</output><input id="decor-pan-y" type="range" min="-100" max="100" value="0" /></label>
+                  <label>Background<select id="decor-background-mode"><option value="transparent">Transparent</option><option value="solid">Solid color</option></select></label>
+                  <label>Background color<input id="decor-background" type="color" value="#26372c" /></label>
+                  <label>Border width (px)<input id="decor-border-width" type="number" min="0" max="24" value="0" /></label>
+                  <label>Border color<input id="decor-border-color" type="color" value="#d4ff36" /></label>
+                  <label>Text overlay<input id="decor-text" type="text" maxlength="40" placeholder="Optional short label" /></label>
+                  <label>Text position<select id="decor-text-position"><option value="bottom">Bottom band</option><option value="top">Top band</option><option value="center">Center</option></select></label>
+                  <label>Text color<input id="decor-text-color" type="color" value="#ffffff" /></label>
+                  <label>Text size (% of canvas)<input id="decor-text-size" type="number" min="6" max="30" value="12" /></label>
+                </div>
+                <div class="dc-preview-row"><canvas id="decor-preview-canvas" width="256" height="256" aria-label="Live image decoration preview"></canvas><p id="decor-preview-note">Select a static image in the queue to see a preview.</p></div>
+                <div class="dc-tool-foot"><span>Runs across all supported static images in the queue · transparent PNG.</span><button class="dc-run" type="button" data-run="image-decor" disabled>DECORATE IMAGES <b>↗</b></button></div>
               </section>
               <div class="dc-status" id="dc-status" role="status" aria-live="polite">Choose images or a WebM to begin. Processing happens in your browser.</div>
               <section class="dc-results" id="dc-results" hidden aria-label="Prepared Discord images">
